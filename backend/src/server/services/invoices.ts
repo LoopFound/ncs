@@ -1,3 +1,4 @@
+import { IST, istYearMonth } from "@/lib/ist";
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import { db } from "../db";
 import { putPrivateObject } from "../storage";
@@ -5,7 +6,8 @@ import { getStoreInfo } from "./content";
 
 /** Indian financial year label for a date, e.g. 2026-10-10 → "2026-27". */
 export function financialYear(d: Date): string {
-  const y = d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1;
+  const { year, month } = istYearMonth(d);
+  const y = month >= 4 ? year : year - 1;
   return `${y}-${String((y + 1) % 100).padStart(2, "0")}`;
 }
 
@@ -57,7 +59,7 @@ export async function generateInvoice(orderId: string): Promise<{ key: string; n
   right(`Invoice No: ${number}`, 555);
   y -= 12;
   text(`GSTIN: ${store.gstin ?? "Not configured"}`, 40);
-  right(`Date: ${issuedAt.toLocaleDateString("en-IN")}`, 555);
+  right(`Date: ${issuedAt.toLocaleDateString("en-IN", { timeZone: IST })}`, 555);
   y -= 12;
   right(`Order: ${order.number}`, 555);
 

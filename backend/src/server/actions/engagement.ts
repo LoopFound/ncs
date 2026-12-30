@@ -5,11 +5,12 @@ import { headers } from "next/headers";
 import { z } from "zod";
 import { contactSchema } from "@/lib/validation";
 import { db } from "../db";
-import { env } from "../env";
 import { enqueue } from "../queue";
 import { rateLimit, RateLimitError } from "../rate-limit";
 import { clientIp } from "../request";
+import { OrderError } from "../services/orders";
 import { getCurrentUser } from "../session";
+import { storefrontUrl } from "../storefront-url";
 import { run, type ActionResult } from "./result";
 
 async function limitByIp(bucket: string, limit: number, windowSeconds: number) {
@@ -49,8 +50,31 @@ export async function subscribeNewsletterAction(email: string): Promise<ActionRe
     await enqueue("email.send", {
       to: address,
       template: "newsletter-confirm",
-      data: { url: `${env().APP_URL}/newsletter/confirm?token=${token}` },
+      data: { url: storefrontUrl(`/newsletter/confirm?token=${token}`) },
     });
+    return undefined;
+  });
+}
+
+const subscriptionUpdate = z.object({
+  token: z.string().min(16).max(64),
+  action: z.enum(["confirm", "unsubscribe"]),
+});
+
+/** Completes the double opt-in, or unsubscribes, for the holder of an emailed token. Safe to repeat. */
+export async function updateNewsletterSubscriptionAction(input: unknown): Promise<ActionResult> {
+  return run("newsletter.update", async () => {
+    await limitByIp("newsletter-update", 30, 3600);
+    const parsed = subscriptionUpdate.safeParse(input);
+    const subscriber = parsed.success ? await db.newsletterSubscriber.findUnique({ where: { token: parsed.data.token } }) : null;
+    if (!parsed.success || !subscriber) throw new OrderError("This link is no longer valid. Please subscribe again to receive a new one.");
+    const status = parsed.data.action === "confirm" ? "CONFIRMED" : "UNSUBSCRIBED";
+    if (subscriber.status !== status) {
+      await db.newsletterSubscriber.update({
+        where: { id: subscriber.id },
+        data: status === "CONFIRMED" ? { status, confirmedAt: new Date() } : { status },
+      });
+    }
     return undefined;
   });
 }

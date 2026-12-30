@@ -1,3 +1,4 @@
+import { IST } from "@/lib/ist";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/server/db";
@@ -22,7 +23,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
 
   return (
     <>
-      <PageHeader title={u.name} description={`Customer since ${u.createdAt.toLocaleDateString("en-IN")}`} actions={u.banned ? <Badge tone="bad">Banned</Badge> : undefined} />
+      <PageHeader title={u.name} description={`Customer since ${u.createdAt.toLocaleDateString("en-IN", { timeZone: IST })}`} actions={u.banned ? <Badge tone="bad">Banned</Badge> : undefined} />
       <div className="grid lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
           <Table head={["Order", "Date", "Status", "Total"]} empty={u.orders.length ? undefined : "No orders yet."}>
@@ -33,7 +34,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
                     {o.number}
                   </Link>
                 </td>
-                <td className={td}>{o.createdAt.toLocaleDateString("en-IN")}</td>
+                <td className={td}>{o.createdAt.toLocaleDateString("en-IN", { timeZone: IST })}</td>
                 <td className={td}>{statusLabel(o.status)}</td>
                 <td className={td}>{formatINR(o.grandTotal)}</td>
               </tr>

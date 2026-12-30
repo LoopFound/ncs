@@ -1,3 +1,4 @@
+import { IST, startOfIstDay } from "@/lib/ist";
 import Link from "next/link";
 import { db } from "@/server/db";
 import { formatINR } from "@/lib/money";
@@ -10,7 +11,7 @@ const REVENUE_STATUSES = ["CONFIRMED", "PROCESSING", "SHIPPED", "DELIVERED", "RE
 
 export default async function AdminDashboard() {
   const now = new Date();
-  const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const startOfDay = startOfIstDay(now);
   const days = (n: number) => new Date(now.getTime() - n * 86_400_000);
 
   const revenue = (since: Date) =>
@@ -71,7 +72,7 @@ export default async function AdminDashboard() {
                   <Link href={`/admin/orders/${o.id}`} className="font-semibold text-[var(--navy)] hover:underline">
                     {o.number}
                   </Link>
-                  <div className="text-xs text-[var(--text-muted)]">{o.createdAt.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</div>
+                  <div className="text-xs text-[var(--text-muted)]">{o.createdAt.toLocaleString("en-IN", { timeZone: IST, dateStyle: "medium", timeStyle: "short" })}</div>
                 </td>
                 <td className={td}>{o.user.name}</td>
                 <td className={td}>

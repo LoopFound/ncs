@@ -13,6 +13,9 @@ interface SessionContextType {
     signOut: () => Promise<boolean>;
 }
 
+/** Name the backend gives accounts created with only a phone number. */
+export const PLACEHOLDER_NAME = "Silk Circle Member";
+
 const SessionContext = createContext<SessionContextType | undefined>(undefined);
 
 async function readSession(): Promise<{ status: SessionStatus; user: StorefrontUser | null }> {
@@ -67,7 +70,7 @@ export function useSession() {
 /** A short label for the header: first name, else the masked phone number. */
 export function accountLabel(user: StorefrontUser): string {
     const first = user.name?.trim().split(/\s+/)[0];
-    if (first && user.name !== "Silk Circle Member") return first;
+    if (first && user.name !== PLACEHOLDER_NAME) return first;
     if (user.phoneNumber) return `••${user.phoneNumber.slice(-4)}`;
     return "Account";
 }

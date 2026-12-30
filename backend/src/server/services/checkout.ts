@@ -134,6 +134,15 @@ export interface PlacedOrder {
   };
 }
 
+/** Puts the ordered items back in the bag after an order is abandoned; items added meanwhile are kept. */
+async function restoreCart(userId: string, lines: { variantId: string; quantity: number }[]) {
+  const cart = await db.cart.upsert({ where: { userId }, create: { userId }, update: {} });
+  await db.cartItem.createMany({
+    data: lines.map((l) => ({ cartId: cart.id, variantId: l.variantId, quantity: l.quantity })),
+    skipDuplicates: true,
+  });
+}
+
 export async function placeOrder(user: SessionUser, input: CheckoutInput): Promise<PlacedOrder> {
   const lockKey = `lock:checkout:${user.id}`;
   const locked = await redis().set(lockKey, "1", "EX", 30, "NX");
@@ -275,6 +284,9 @@ export async function placeOrder(user: SessionUser, input: CheckoutInput): Promi
       logger.error({ ...errorInfo(err), orderId: order.id }, "could not create razorpay order; cancelling");
       await transitionOrder(order.id, "CANCELLED", { note: "Payment gateway unavailable" }).catch((cancelErr) =>
         logger.error({ ...errorInfo(cancelErr), orderId: order.id }, "could not cancel order after gateway failure; the expiry sweep will release it"),
+      );
+      await restoreCart(user.id, t.lines).catch((cartErr) =>
+        logger.error({ ...errorInfo(cartErr), orderId: order.id }, "could not restore the bag after gateway failure"),
       );
       throw new CheckoutError("We couldn't reach the payment gateway. Your bag has been kept — please try again.");
     }

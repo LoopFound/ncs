@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import { MAX_LINE_QUANTITY } from '@/lib/checkout';
 import { readSavedCart, writeSavedCart } from '@/lib/cart-storage';
 
 export interface CartItem {
@@ -49,7 +50,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
             const existingItem = prevItems.find(i => i.id === item.id);
             if (existingItem) {
                 return prevItems.map(i =>
-                    i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i
+                    i.id === item.id ? { ...i, quantity: Math.min(MAX_LINE_QUANTITY, i.quantity + 1) } : i
                 );
             }
             return [...prevItems, { ...item, quantity: 1 }];
@@ -63,7 +64,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     const updateQuantity = (id: string, quantity: number) => {
         if (quantity < 1) return;
         setCartItems(prevItems =>
-            prevItems.map(i => i.id === id ? { ...i, quantity } : i)
+            prevItems.map(i => i.id === id ? { ...i, quantity: Math.min(MAX_LINE_QUANTITY, quantity) } : i)
         );
     };
 

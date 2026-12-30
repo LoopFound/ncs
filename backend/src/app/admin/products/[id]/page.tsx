@@ -1,6 +1,7 @@
-import Link from "next/link";
+import { IST } from "@/lib/ist";
 import { notFound } from "next/navigation";
 import { db } from "@/server/db";
+import { storefrontUrl } from "@/server/storefront-url";
 import { PageHeader, Card, Badge, btn } from "@/components/admin/ui";
 import ProductForm from "@/components/admin/ProductForm";
 import ImageManager from "@/components/admin/ImageManager";
@@ -31,14 +32,14 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
     <>
       <PageHeader
         title={p.name}
-        description={`/shop/${p.slug}`}
+        description={`/shop/product/${p.slug}`}
         actions={
           <>
             <Badge tone={p.status === "ACTIVE" ? "good" : "warn"}>{p.status.toLowerCase()}</Badge>
             {p.status === "ACTIVE" && (
-              <Link href={`/shop/${p.slug}`} target="_blank" className={btn.secondary}>
+              <a href={storefrontUrl(`/shop/product/${p.slug}`)} target="_blank" rel="noopener noreferrer" className={btn.secondary}>
                 View in store ↗
-              </Link>
+              </a>
             )}
             {p.status !== "ARCHIVED" && <ArchiveProductButton productId={p.id} />}
           </>
@@ -54,7 +55,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
               <ul className="mt-4 text-xs space-y-1 text-[var(--text-muted)]">
                 {v.movements.map((m) => (
                   <li key={m.id}>
-                    {m.createdAt.toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" })} · {m.delta > 0 ? `+${m.delta}` : m.delta} · {m.reason.toLowerCase().replace("_", " ")}
+                    {m.createdAt.toLocaleString("en-IN", { timeZone: IST, dateStyle: "short", timeStyle: "short" })} · {m.delta > 0 ? `+${m.delta}` : m.delta} · {m.reason.toLowerCase().replace("_", " ")}
                     {m.note ? ` · ${m.note}` : ""}
                   </li>
                 ))}

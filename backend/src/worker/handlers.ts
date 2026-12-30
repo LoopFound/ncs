@@ -1,6 +1,6 @@
 import type { Job } from "bullmq";
 import { db } from "@/server/db";
-import { env } from "@/server/env";
+import { storefrontUrl } from "@/server/storefront-url";
 import { enqueue, type JobName, type JobPayloads } from "@/server/queue";
 import { renderEmail, sendEmail } from "@/server/services/notifications/email";
 import { sendSms } from "@/server/services/notifications/sms";
@@ -23,7 +23,8 @@ async function orderEmailData(orderId: string) {
     data: {
       number: order.number,
       name: order.user.name.split(" ")[0] ?? "",
-      url: `${env().APP_URL}/account/orders/${order.id}`,
+      // The storefront lists orders on /account; it has no per-order page.
+      url: storefrontUrl("/account"),
       grandTotal: order.grandTotal,
       paymentMethod: order.paymentMethod,
       items: order.items.map((i) => ({ name: i.productName, quantity: i.quantity, lineTotal: i.lineTotal })),

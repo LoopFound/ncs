@@ -1,3 +1,4 @@
+import { IST } from "@/lib/ist";
 import Link from "next/link";
 import { db } from "@/server/db";
 import { PageHeader, Badge } from "@/components/admin/ui";
@@ -40,7 +41,7 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
                 </span>
                 <span className="flex gap-2 items-center">
                   {r.isVerifiedPurchase && <Badge tone="good">verified purchase</Badge>}
-                  <span className="text-xs text-[var(--text-muted)]">{r.createdAt.toLocaleDateString("en-IN")}</span>
+                  <span className="text-xs text-[var(--text-muted)]">{r.createdAt.toLocaleDateString("en-IN", { timeZone: IST })}</span>
                 </span>
               </div>
               {r.title && <p className="font-semibold !mb-1">{r.title}</p>}

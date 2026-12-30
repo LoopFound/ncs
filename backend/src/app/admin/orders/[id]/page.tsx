@@ -1,3 +1,4 @@
+import { IST } from "@/lib/ist";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/server/db";
@@ -44,7 +45,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
     <>
       <PageHeader
         title={`Order ${order.number}`}
-        description={`Placed ${order.placedAt.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}`}
+        description={`Placed ${order.placedAt.toLocaleString("en-IN", { timeZone: IST, dateStyle: "medium", timeStyle: "short" })}`}
         actions={
           <>
             <Badge tone={order.status === "CANCELLED" ? "bad" : order.status === "DELIVERED" ? "good" : "info"}>{statusLabel(order.status)}</Badge>
@@ -101,7 +102,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
             <ol className="space-y-2 text-sm">
               {order.history.map((h) => (
                 <li key={h.id}>
-                  <strong>{statusLabel(h.toStatus)}</strong> · {h.createdAt.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })} · {actorName(h.actorId)}
+                  <strong>{statusLabel(h.toStatus)}</strong> · {h.createdAt.toLocaleString("en-IN", { timeZone: IST, dateStyle: "medium", timeStyle: "short" })} · {actorName(h.actorId)}
                   {h.note && <div className="text-xs text-[var(--text-muted)]">{h.note}</div>}
                 </li>
               ))}

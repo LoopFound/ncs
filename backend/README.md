@@ -52,7 +52,7 @@ npm run worker:dev              # second terminal: emails, invoices, order expir
 
 The customer storefront in `frontend/` is a separate Next.js app (port 3001 in dev, Vercel in production). It never calls this backend cross-origin: its `next.config.ts` rewrites `/api/:path*` to `${BACKEND_URL}/api/:path*`, so the browser talks to the storefront host only, there is no CORS, and the Better Auth cookies (`ncs.*`) are set on the storefront host.
 
-- **`STOREFRONT_URL`**: the storefront's public origin(s), comma-separated (dev: `http://localhost:3001`; production: `https://…`, https only). They are added to Better Auth `trustedOrigins` and allowed by the CSRF check below. Restart the server after changing it (the auth instance is cached for the process).
+- **`STOREFRONT_URL`**: the storefront's public origin(s), comma-separated (dev: `http://localhost:3001`; production: `https://…`, https only). They are added to Better Auth `trustedOrigins` and allowed by the CSRF check below. The first one is also the base for links in emails and the admin. Restart the server after changing it (the auth instance is cached for the process).
 - **Auth** uses the existing Better Auth routes at `/api/auth/*` (sign-in/up, password reset, phone OTP, sign-out).
 - **Routes** (`src/app/api/storefront/**`) are thin wrappers over the existing server actions. They return `ActionResult` JSON (`{ ok: true, data? }` or `{ ok: false, error, fields? }`), amounts in paise, `cache-control: private, no-store`.
 
@@ -66,6 +66,7 @@ The customer storefront in `frontend/` is a separate Next.js app (port 3001 in d
 | `GET orders` | – | `{ orders: [{ id, number, status, paymentStatus, paymentMethod, grandTotal, placedAt, items: [{ productName, quantity }] }] }` |
 | `POST contact` | `contactSchema` | – |
 | `POST newsletter` | `{ email }` | – |
+| `POST newsletter/confirm` | `{ token, action: "confirm" \| "unsubscribe" }` | Completes or cancels a subscription from the emailed link (storefront page `/newsletter/confirm`) |
 
 Cart sync maps each slug to the first active variant of an `ACTIVE` product, caps quantities by stock and `maxPerOrder`, skips out-of-stock items with a warning, and lists unknown or inactive slugs in `missing`.
 

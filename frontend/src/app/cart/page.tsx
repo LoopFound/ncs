@@ -1,14 +1,12 @@
 "use client";
 
 import { useCart } from "@/context/CartContext";
+import { MAX_LINE_QUANTITY } from "@/lib/checkout";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
 export default function CartPage() {
     const { cartItems, removeFromCart, updateQuantity, cartTotal } = useCart();
-
-    const tax = cartTotal * 0.12; // 12% GST
-    const total = cartTotal + tax;
 
     return (
         <div className="pt-header pb-24 min-h-screen">
@@ -30,15 +28,15 @@ export default function CartPage() {
                                     layout
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    className="flex flex-col sm:flex-row gap-6 p-6 bg-white border border-[var(--border)] shadow-sm hover:shadow-md transition-shadow"
+                                    className="flex gap-4 sm:gap-6 p-4 sm:p-6 bg-white border border-[var(--border)] shadow-sm hover:shadow-md transition-shadow"
                                 >
-                                    <div className="w-full sm:w-32 aspect-[3/4] bg-[var(--greige)] shrink-0 overflow-hidden">
+                                    <div className="w-24 sm:w-32 self-start aspect-[3/4] bg-[var(--greige)] shrink-0 overflow-hidden">
                                         <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
                                     </div>
 
-                                    <div className="flex-1 flex flex-col justify-between">
+                                    <div className="flex-1 min-w-0 flex flex-col justify-between">
                                         <div>
-                                            <div className="flex justify-between items-start mb-2">
+                                            <div className="flex flex-col sm:flex-row sm:justify-between items-start gap-1 mb-2">
                                                 <div>
                                                     <p className="text-[10px] uppercase tracking-widest text-[var(--gold-text)] mb-1">{item.category}</p>
                                                     <h3 className="font-serif text-xl text-[var(--navy)]">{item.name}</h3>
@@ -48,20 +46,22 @@ export default function CartPage() {
                                             <p className="text-xs text-[var(--text-muted)] mt-1">Product ID: {item.id}</p>
                                         </div>
 
-                                        <div className="flex justify-between items-center mt-6">
+                                        <div className="flex flex-wrap justify-between items-center gap-3 mt-6">
                                             <div className="flex items-center border border-[var(--border)] rounded-sm">
                                                 <button
                                                     onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                                                    disabled={item.quantity <= 1}
                                                     aria-label={`Decrease quantity of ${item.name}`}
-                                                    className="px-3 py-1 hover:bg-[var(--cream)] transition-colors"
+                                                    className="min-w-11 min-h-11 hover:bg-[var(--cream)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                                                 >
                                                     -
                                                 </button>
                                                 <span className="px-4 py-1 text-sm border-x border-[var(--border)]">{item.quantity}</span>
                                                 <button
                                                     onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                                                    disabled={item.quantity >= MAX_LINE_QUANTITY}
                                                     aria-label={`Increase quantity of ${item.name}`}
-                                                    className="px-3 py-1 hover:bg-[var(--cream)] transition-colors"
+                                                    className="min-w-11 min-h-11 hover:bg-[var(--cream)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                                                 >
                                                     +
                                                 </button>
@@ -89,17 +89,17 @@ export default function CartPage() {
                                         <span>₹{cartTotal.toLocaleString('en-IN')}</span>
                                     </div>
                                     <div className="flex justify-between text-[var(--text-muted)]">
-                                        <span>Estimated GST (12%)</span>
-                                        <span>₹{tax.toLocaleString('en-IN')}</span>
+                                        <span>GST</span>
+                                        <span>Included</span>
                                     </div>
                                     <div className="flex justify-between text-[var(--text-muted)]">
                                         <span>Shipping</span>
-                                        <span className="text-green-600 font-medium tracking-wide uppercase text-[10px]">Complimentary</span>
+                                        <span>Confirmed at checkout</span>
                                     </div>
                                     <div className="h-[1px] bg-[var(--border)] my-6" />
                                     <div className="flex justify-between text-lg font-medium text-[var(--navy)]">
                                         <span>Total</span>
-                                        <span>₹{total.toLocaleString('en-IN')}</span>
+                                        <span>₹{cartTotal.toLocaleString('en-IN')}</span>
                                     </div>
                                 </div>
 
@@ -121,7 +121,7 @@ export default function CartPage() {
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                                             <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
                                         </svg>
-                                        INSURED WORLDWIDE DELIVERY
+                                        INSURED DELIVERY ACROSS INDIA
                                     </div>
                                 </div>
                             </div>

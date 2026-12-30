@@ -1,3 +1,4 @@
+import { IST } from "@/lib/ist";
 import Link from "next/link";
 import { db, type Prisma } from "@/server/db";
 import { isPlaceholderEmail } from "@/server/auth";
@@ -46,7 +47,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
             </td>
             <td className={td}>{u._count.orders}</td>
             <td className={td}>{u.role !== "user" ? <Badge tone="info">{u.role}</Badge> : "customer"}</td>
-            <td className={td}>{u.createdAt.toLocaleDateString("en-IN")}</td>
+            <td className={td}>{u.createdAt.toLocaleDateString("en-IN", { timeZone: IST })}</td>
           </tr>
         ))}
       </Table>
