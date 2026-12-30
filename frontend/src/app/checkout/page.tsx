@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useCart } from "@/context/CartContext";
-import { useSession } from "@/context/SessionContext";
+import { PLACEHOLDER_NAME, useSession } from "@/context/SessionContext";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { products } from "@/data/mock";
@@ -61,9 +61,9 @@ function FieldError({ field, errors }: { field: keyof CheckoutForm; errors: Fiel
 
 function CenteredCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="pt-header pb-24 min-h-[70vh] flex items-center justify-center">
+    <div className="pt-header pb-24 min-h-[70vh] flex items-center justify-center px-5">
       <div className="text-center max-w-md p-8 bg-white rounded-xl border border-[var(--border)] shadow-xs">
-        <h2 className="font-serif text-3xl text-[var(--navy)] mb-3">{title}</h2>
+        <h1 className="font-serif text-3xl text-[var(--navy)] mb-3">{title}</h1>
         {children}
       </div>
     </div>
@@ -107,11 +107,25 @@ export default function CheckoutPage() {
     city: "",
     state: "Tamil Nadu",
     pincode: "",
-    addFallPico: true,
+    addFallPico: false,
     giftWrap: false,
     giftMessage: "",
     paymentMethod: "upi",
   });
+
+  // Fill in what the account already knows, once per signed-in user, without replacing typed text.
+  const [prefilledFor, setPrefilledFor] = useState<string | null>(null);
+  if (user && userId && prefilledFor !== userId) {
+    setPrefilledFor(userId);
+    setFormData((prev) => ({
+      ...prev,
+      fullName: prev.fullName || (user.name === PLACEHOLDER_NAME ? "" : user.name),
+      phone: prev.phone || (user.phoneNumber ?? ""),
+    }));
+  }
+  // The backend always sends invoices to the account's own email when there is one.
+  const accountEmail = user?.email ?? null;
+  const form: CheckoutForm = accountEmail ? { ...formData, email: accountEmail } : formData;
 
   const updateField = <K extends keyof CheckoutForm>(field: K, value: CheckoutForm[K]) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -273,7 +287,7 @@ export default function CheckoutPage() {
       return;
     }
 
-    const clientErrors = validateCheckoutForm(formData);
+    const clientErrors = validateCheckoutForm(form);
     if (Object.keys(clientErrors).length > 0) {
       setFieldErrors(clientErrors);
       setFormError("Please check the highlighted fields.");
@@ -283,9 +297,11 @@ export default function CheckoutPage() {
 
     setIsSubmitting(true);
     try {
-      const result = await placeOrder(buildPlaceOrderInput(formData, appliedCoupon));
+      const result = await placeOrder(buildPlaceOrderInput(form, appliedCoupon));
       if (!result.ok) {
         showFailure(result);
+        // Prices, stock or the server's copy of the bag may have changed: sync before the next attempt.
+        setRetryCount((n) => n + 1);
         return;
       }
       setFieldErrors({});
@@ -488,11 +504,13 @@ export default function CheckoutPage() {
                     type="email"
                     required
                     autoComplete="email"
-                    value={formData.email}
+                    value={form.email}
+                    readOnly={accountEmail !== null}
                     onChange={(e) => updateField("email", e.target.value)}
                     placeholder="radhika@example.com"
                     className={inputClass}
                   />
+                  {accountEmail && <p className="mt-1 text-xs text-[var(--text-muted)]">Your invoice goes to your account email.</p>}
                   <FieldError field="email" errors={fieldErrors} />
                 </div>
 
@@ -591,7 +609,7 @@ export default function CheckoutPage() {
                       Complimentary Fall & Pico Hemming
                     </span>
                     <p className="text-xs text-[var(--text-muted)]">
-                      Hand-stitched matching pure cotton fall and edge hemming by our artisans. Adds 2 days to dispatch.
+                      Hand-stitched matching pure cotton fall and edge hemming by our artisans. Adds 3–5 business days to dispatch. Sarees finished with fall and pico cannot be returned or exchanged.
                     </p>
                   </div>
                 </label>
@@ -613,6 +631,22 @@ export default function CheckoutPage() {
                     </p>
                   </div>
                 </label>
+                {formData.giftWrap && (
+                  <div className="pl-7">
+                    <label htmlFor="checkout-giftMessage" className={labelClass}>
+                      Message for the Card (Optional)
+                    </label>
+                    <textarea
+                      {...fieldProps("giftMessage")}
+                      rows={3}
+                      maxLength={300}
+                      value={formData.giftMessage}
+                      onChange={(e) => updateField("giftMessage", e.target.value)}
+                      className={`${inputClass} text-sm`}
+                    />
+                    <FieldError field="giftMessage" errors={fieldErrors} />
+                  </div>
+                )}
               </div>
             </div>
 

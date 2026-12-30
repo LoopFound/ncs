@@ -11,7 +11,7 @@ import { useCart } from "@/context/CartContext";
 export default function ProductDetailPage() {
     const params = useParams();
     const { addToCart } = useCart();
-    const product = products.find((p) => p.id === params.id);
+    const product = products.find((p) => p.id === params.id || p.slug === params.id);
     const [activeImage, setActiveImage] = useState(0);
 
     if (!product) {

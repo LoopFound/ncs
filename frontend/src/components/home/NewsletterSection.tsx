@@ -96,7 +96,7 @@ export default function NewsletterSection() {
                     </form>
 
                     <p id="newsletter-status" role="status" aria-live="polite" className={`text-xs mt-4 font-light ${status.kind === "failed" ? "text-[#F3C6C6]" : status.kind === "sent" ? "text-[#D4AF37]" : "text-white/60"}`}>
-                        {status.kind === "sent" && "Thank you for joining The Silk Circle."}
+                        {status.kind === "sent" && "Almost there. Please open the email we've sent you to confirm your subscription."}
                         {status.kind === "failed" && status.error}
                         {(status.kind === "idle" || status.kind === "sending") && (
                             <>

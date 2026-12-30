@@ -208,7 +208,7 @@ export default function LoginPage() {
               Crafted with Passion.
             </p>
             <p className="mb-0 max-w-sm text-base leading-relaxed text-white/80">
-              Track orders, save addresses and your wishlist, and check out faster.
+              Track your orders and check out securely.
             </p>
           </div>
         </div>

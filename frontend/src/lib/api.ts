@@ -239,6 +239,9 @@ export const sendContactMessage = (input: ContactInput) =>
     apiRequest("/api/storefront/contact", { method: "POST", body: input });
 export const subscribeNewsletter = (email: string) =>
     apiRequest("/api/storefront/newsletter", { method: "POST", body: { email } });
+export type NewsletterAction = "confirm" | "unsubscribe";
+export const updateNewsletterSubscription = (token: string, action: NewsletterAction) =>
+    apiRequest("/api/storefront/newsletter/confirm", { method: "POST", body: { token, action } });
 
 // ---------- Better Auth ----------
 

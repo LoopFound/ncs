@@ -57,7 +57,7 @@ export default function Header() {
                     : "bg-transparent"
                     }`}
             >
-                <div className="container mx-auto px-6 lg:px-8 2xl:px-12 flex items-center justify-between h-20 lg:h-24 gap-4">
+                <div className="container mx-auto px-6 lg:px-8 2xl:px-12 flex items-center justify-between h-20 lg:h-24 gap-1 sm:gap-4">
 
                     {/* 1. Logo (Left) */}
                     <Link href="/" className="relative z-50 shrink-0">
@@ -179,6 +179,21 @@ export default function Header() {
                                     <path d="m21 21-4.3-4.3" />
                                 </svg>
                     </button>
+                    <Link
+                        href="/cart"
+                        onClick={() => { setIsSearchOpen(false); setIsMobileMenuOpen(false); }}
+                        aria-label={`Bag, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
+                        className="relative z-50 flex min-h-11 min-w-11 items-center justify-center text-white xl:hidden"
+                    >
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <path d="M16 10a4 4 0 0 1-8 0" />
+                        </svg>
+                        {cartCount > 0 && (
+                            <span aria-hidden="true" className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--gold)] px-0.5 text-[9px] font-bold text-[var(--navy)]">{cartCount}</span>
+                        )}
+                    </Link>
                     <button
                         className="relative z-50 min-h-11 min-w-11 p-3 xl:hidden"
                         onClick={() => { setIsSearchOpen(false); setIsMobileMenuOpen(!isMobileMenuOpen); }}
