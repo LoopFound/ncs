@@ -1,3 +1,4 @@
+import { IST } from "@/lib/ist";
 import Link from "next/link";
 import { db } from "@/server/db";
 import { PageHeader, Badge } from "@/components/admin/ui";
@@ -28,7 +29,7 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
             <li key={m.id} className="bg-white border border-[var(--border)] p-5">
               <div className="flex flex-wrap justify-between gap-2">
                 <p className="font-semibold !mb-0">{m.subject}</p>
-                <Badge>{m.createdAt.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</Badge>
+                <Badge>{m.createdAt.toLocaleString("en-IN", { timeZone: IST, dateStyle: "medium", timeStyle: "short" })}</Badge>
               </div>
               <p className="text-sm text-[var(--text-muted)] !mb-2">
                 {m.name} · <a href={`mailto:${m.email}?subject=${encodeURIComponent(`Re: ${m.subject}`)}`} className="underline">{m.email}</a>

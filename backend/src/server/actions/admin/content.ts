@@ -1,5 +1,6 @@
 "use server";
 
+import { parseIstInput } from "@/lib/ist";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { z } from "zod";
@@ -21,8 +22,8 @@ const couponSchema = z
     value: z.coerce.number().positive("Enter a value"),
     minOrderValue: optRupees,
     maxDiscount: optRupees,
-    startsAt: z.string().optional().transform((v) => (v ? new Date(v) : null)),
-    endsAt: z.string().optional().transform((v) => (v ? new Date(v) : null)),
+    startsAt: z.string().optional().transform((v) => (v ? parseIstInput(v) : null)),
+    endsAt: z.string().optional().transform((v) => (v ? parseIstInput(v) : null)),
     usageLimit: z.union([z.literal(""), z.coerce.number().int().positive()]).optional().transform((v) => (v === "" || v == null ? null : v)),
     perUserLimit: z.coerce.number().int().min(0).max(100).default(1),
     isActive: checkbox,
@@ -79,8 +80,8 @@ const bannerSchema = z.object({
   accent: optText(60),
   sortOrder: z.coerce.number().int().min(0).max(1000).default(0),
   isActive: checkbox,
-  startsAt: z.string().optional().transform((v) => (v ? new Date(v) : null)),
-  endsAt: z.string().optional().transform((v) => (v ? new Date(v) : null)),
+  startsAt: z.string().optional().transform((v) => (v ? parseIstInput(v) : null)),
+  endsAt: z.string().optional().transform((v) => (v ? parseIstInput(v) : null)),
 });
 
 export async function saveBannerAction(fd: FormData, bannerId?: string) {

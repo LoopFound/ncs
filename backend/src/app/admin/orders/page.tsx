@@ -1,3 +1,4 @@
+import { IST } from "@/lib/ist";
 import Link from "next/link";
 import { db, type Prisma } from "@/server/db";
 import { formatINR } from "@/lib/money";
@@ -76,7 +77,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
               <Link href={`/admin/orders/${o.id}`} className="font-semibold text-[var(--navy)] hover:underline">
                 {o.number}
               </Link>
-              <div className="text-xs text-[var(--text-muted)]">{o.createdAt.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</div>
+              <div className="text-xs text-[var(--text-muted)]">{o.createdAt.toLocaleString("en-IN", { timeZone: IST, dateStyle: "medium", timeStyle: "short" })}</div>
             </td>
             <td className={td}>
               {o.user.name}

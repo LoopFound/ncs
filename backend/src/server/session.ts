@@ -2,6 +2,7 @@ import { cache } from "react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getAuth } from "./auth";
+import { storefrontUrl } from "./storefront-url";
 
 export type Role = "user" | "staff" | "admin";
 
@@ -54,7 +55,7 @@ export async function requireUser(returnTo: string): Promise<SessionUser> {
 export async function requireStaff(): Promise<SessionUser> {
   const user = await getCurrentUser();
   if (!user) redirect("/login?next=/admin");
-  if (!isStaff(user)) redirect("/");
+  if (!isStaff(user)) redirect(storefrontUrl("/"));
   return user;
 }
 

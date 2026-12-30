@@ -1,3 +1,4 @@
+import { IST } from "@/lib/ist";
 import { db } from "@/server/db";
 import { PageHeader, Stat, Table, td, Badge, btn } from "@/components/admin/ui";
 
@@ -35,7 +36,7 @@ export default async function NewsletterPage() {
             <td className={td}>
               <Badge tone={s.status === "CONFIRMED" ? "good" : s.status === "PENDING" ? "warn" : "neutral"}>{s.status.toLowerCase()}</Badge>
             </td>
-            <td className={td}>{s.createdAt.toLocaleDateString("en-IN")}</td>
+            <td className={td}>{s.createdAt.toLocaleDateString("en-IN", { timeZone: IST })}</td>
           </tr>
         ))}
       </Table>

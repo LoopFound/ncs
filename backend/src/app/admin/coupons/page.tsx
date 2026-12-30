@@ -1,3 +1,4 @@
+import { toIstInput } from "@/lib/ist";
 import { db } from "@/server/db";
 import { requireStaff } from "@/server/session";
 import { redirect } from "next/navigation";
@@ -6,8 +7,6 @@ import { PageHeader, Field, Select, Check, Badge } from "@/components/admin/ui";
 import ActionFormBound from "@/components/admin/ActionFormBound";
 
 export const metadata = { title: "Coupons" };
-
-const toLocal = (d: Date | null) => (d ? new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 16) : "");
 
 export default async function CouponsPage() {
   const actor = await requireStaff();
@@ -32,8 +31,8 @@ export default async function CouponsPage() {
       <Field label="Total uses" name="usageLimit" defaultValue={c?.usageLimit ?? ""} type="number" min={1} hint="Blank = unlimited" />
       <Field label="Uses per customer" name="perUserLimit" defaultValue={c?.perUserLimit ?? 1} type="number" min={0} hint="0 = unlimited" />
       <Field label="Description" name="description" defaultValue={c?.description ?? ""} />
-      <Field label="Starts" name="startsAt" type="datetime-local" defaultValue={toLocal(c?.startsAt ?? null)} />
-      <Field label="Ends" name="endsAt" type="datetime-local" defaultValue={toLocal(c?.endsAt ?? null)} />
+      <Field label="Starts (IST)" name="startsAt" type="datetime-local" defaultValue={toIstInput(c?.startsAt)} />
+      <Field label="Ends (IST)" name="endsAt" type="datetime-local" defaultValue={toIstInput(c?.endsAt)} />
       <div className="flex items-end pb-2">
         <Check label="Active" name="isActive" defaultChecked={c?.isActive ?? true} />
       </div>

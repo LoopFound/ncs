@@ -1,11 +1,10 @@
+import { toIstInput } from "@/lib/ist";
 import { db } from "@/server/db";
 import { PageHeader, Field, Select, Check, Badge } from "@/components/admin/ui";
 import ActionFormBound from "@/components/admin/ActionFormBound";
 import DeleteButton from "@/components/admin/DeleteButton";
 
 export const metadata = { title: "Homepage banners" };
-
-const toLocal = (d: Date | null) => (d ? new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 16) : "");
 
 export default async function BannersPage() {
   const banners = await db.banner.findMany({ orderBy: [{ placement: "asc" }, { sortOrder: "asc" }] });
@@ -28,8 +27,8 @@ export default async function BannersPage() {
       <Field label="Link" name="href" defaultValue={b?.href ?? ""} placeholder="/wedding" />
       <Field label="Button label" name="ctaLabel" defaultValue={b?.ctaLabel ?? ""} />
       <Field label="Sort order" name="sortOrder" type="number" defaultValue={b?.sortOrder ?? 0} />
-      <Field label="Show from" name="startsAt" type="datetime-local" defaultValue={toLocal(b?.startsAt ?? null)} />
-      <Field label="Show until" name="endsAt" type="datetime-local" defaultValue={toLocal(b?.endsAt ?? null)} />
+      <Field label="Show from (IST)" name="startsAt" type="datetime-local" defaultValue={toIstInput(b?.startsAt)} />
+      <Field label="Show until (IST)" name="endsAt" type="datetime-local" defaultValue={toIstInput(b?.endsAt)} />
       <div className="flex items-end pb-2">
         <Check label="Active" name="isActive" defaultChecked={b?.isActive ?? true} />
       </div>

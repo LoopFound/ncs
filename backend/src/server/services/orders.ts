@@ -1,3 +1,4 @@
+import { istYearMonth } from "@/lib/ist";
 import { db, type Prisma, type Tx } from "../db";
 import type { OrderStatus } from "@/generated/prisma/enums";
 import { enqueueSafe } from "../queue";
@@ -35,7 +36,7 @@ export function withinReturnWindow(deliveredAt: Date | null | undefined, now = n
 
 export async function nextOrderNumber(tx: Tx): Promise<string> {
   const [{ n }] = await tx.$queryRaw<{ n: bigint }[]>`SELECT nextval('order_number_seq') AS n`;
-  return `NCS-${new Date().getFullYear()}-${String(n).padStart(6, "0")}`;
+  return `NCS-${istYearMonth(new Date()).year}-${String(n).padStart(6, "0")}`;
 }
 
 interface TransitionOptions {

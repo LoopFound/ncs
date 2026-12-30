@@ -1,3 +1,4 @@
+import { IST } from "@/lib/ist";
 import { redirect } from "next/navigation";
 import { db } from "@/server/db";
 import { requireStaff } from "@/server/session";
@@ -21,7 +22,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
       <Table head={["When", "Who", "Action", "Target", "Details"]} empty={logs.length ? undefined : "No activity yet."}>
         {logs.map((l) => (
           <tr key={l.id}>
-            <td className={`${td} whitespace-nowrap`}>{l.createdAt.toLocaleString("en-IN", { dateStyle: "short", timeStyle: "medium" })}</td>
+            <td className={`${td} whitespace-nowrap`}>{l.createdAt.toLocaleString("en-IN", { timeZone: IST, dateStyle: "short", timeStyle: "medium" })}</td>
             <td className={td}>{l.actor?.name ?? "system"}</td>
             <td className={`${td} font-mono text-xs`}>{l.action}</td>
             <td className={`${td} text-xs`}>

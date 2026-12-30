@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireStaff } from "@/server/session";
+import { storefrontUrl } from "@/server/storefront-url";
 import SignOutButton from "@/components/auth/SignOutButton";
 import { CartProvider } from "@/context/CartContext";
 
@@ -74,9 +75,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <p className="!text-white/60 !mb-0 !text-xs">
               {user.name} · {user.role}
             </p>
-            <Link href="/" className="block !text-white/80 hover:!text-[#E5C158]">
-              ← View storefront
-            </Link>
+            <a href={storefrontUrl("/")} target="_blank" rel="noopener noreferrer" className="block !text-white/80 hover:!text-[#E5C158]">
+              View storefront ↗
+            </a>
             <SignOutButton className="!text-white/80 hover:!text-[#E5C158]" />
           </div>
         </aside>
