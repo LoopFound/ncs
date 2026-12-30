@@ -3,7 +3,8 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { collections } from "@/data/mock";
+import { collections, products } from "@/data/mock";
+import { matchesCategory } from "@/lib/product-search";
 
 export default function CollectionsPage() {
     return (
@@ -38,7 +39,7 @@ export default function CollectionsPage() {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: index * 0.1 }}
                         >
-                            <Link href={`/shop?category=${collection.slug}`} className="group block">
+                            <Link href={`/shop?category=${collection.slug}`} className="group block transition-transform duration-500 hover:-translate-y-1">
                                 <div className="relative aspect-[4/3] overflow-hidden mb-6 bg-[var(--greige)]">
                                     {/* Overlay */}
                                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500 z-10" />
@@ -48,13 +49,16 @@ export default function CollectionsPage() {
                                         alt={collection.title}
                                         fill
                                         sizes="(min-width: 768px) 50vw, 100vw"
-                                        className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                                        className="object-cover group-hover:scale-[1.04] transition-transform duration-700 ease-out"
                                     />
                                 </div>
 
                                 <h2 className="font-serif text-3xl text-[var(--charcoal)] mb-3 group-hover:text-[var(--gold)] transition-colors">
                                     {collection.title}
                                 </h2>
+                                <p className="text-[11.5px] uppercase tracking-[0.2em] text-[var(--gold-text)] mb-2">
+                                    {products.filter((p) => matchesCategory(p, collection.slug)).length} pieces
+                                </p>
                                 <p className="text-[var(--charcoal-light)] text-sm max-w-sm mx-auto mb-4">
                                     {collection.description}
                                 </p>
@@ -66,6 +70,15 @@ export default function CollectionsPage() {
                         </motion.div>
                     ))}
                 </div>
+
+                <nav aria-label="More from our looms" className="mt-20 text-center">
+                    <h2 className="font-serif text-2xl text-[var(--navy)] mb-6">More from our looms</h2>
+                    <div className="flex flex-wrap justify-center gap-3">
+                        {[["Pavadas", "/pavadas"], ["Dupattas", "/dupattas"], ["Men's Corner", "/mens-corner"], ["Materials", "/materials"]].map(([label, href]) => (
+                            <Link key={href} href={href} className="flex min-h-11 items-center rounded-full border border-[var(--border-warm)] bg-white px-5 text-xs uppercase tracking-widest text-[var(--navy)]">{label}</Link>
+                        ))}
+                    </div>
+                </nav>
             </div>
         </div>
     );

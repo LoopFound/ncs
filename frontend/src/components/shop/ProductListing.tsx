@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { products } from "@/data/mock";
 import { useSearchParams } from "next/navigation";
 import { useCart } from "@/context/CartContext";
+import RelatedProducts from "@/components/shop/RelatedProducts";
 import QuickViewDialog from "@/components/shop/QuickViewDialog";
 import { applyFilters, fabricOf, matchesCategory, NO_FILTERS, PRICE_RANGES } from "@/lib/product-search";
 
@@ -13,13 +14,52 @@ interface ProductListingProps {
     initialCategory?: string;
 }
 
-export default function ProductListing({ initialCategory }: ProductListingProps) {
-    const { addToCart } = useCart();
-    const searchParams = useSearchParams();
-    const categoryParam = searchParams.get("category");
-    const activeCategory = initialCategory || categoryParam;
+// Existing site copy, reused as the category introductions.
+const INTRO: Record<string, string> = {
+    wedding: "Handwoven masterpieces for the bride and her entourage.",
+    kanchipuram: "The authentic weave of Kanchipuram, preserved in its purest form.",
+    traditional: "Traditional Kanchipuram silk sarees with Korvai borders and classic motifs.",
+    borderless: "A contemporary drape with no border, allowing the seamless all-over zari body and pallu to take centre stage.",
+    "fancy kanjivarams": "Modern fancy Kanjivaram silk sarees in shot silks and new motifs.",
+    exclusives: "Collector-grade exclusive Kanjivaram silk sarees.",
+    "soft silk": "Contemporary lightweight silks for effortless elegance.",
+    "gift sarees": "Thoughtful tokens of tradition for your loved ones.",
+    gifts: "Thoughtful tokens of tradition for your loved ones.",
+    pavadas: "Pure silk Kanchipuram pattu pavadas for family celebrations.",
+    dupattas: "Handwoven pure silk dupattas with zari detailing.",
+    "men's corner": "Pure silk dhotis and angavastrams for ceremonies and festivals.",
+    materials: "Pure silk brocade fabric for blouses and custom garments.",
+};
 
-    const queryParam = searchParams.get("q") ?? "";
+const CHIPS = [
+    ["All View", "/shop"], ["Wedding Silks", "/wedding"], ["Kanchipuram", "/kanchipuram"], ["Traditional", "/kanchipuram/traditional"],
+    ["Borderless", "/kanchipuram/borderless"], ["Fancy Kanjivarams", "/kanchipuram/fancy-kanjivarams"], ["Exclusives", "/kanchipuram/exclusives"],
+    ["Soft Silks", "/soft-silk"], ["Gift Sarees", "/gift-sarees"], ["Pavadas", "/pavadas"], ["Dupattas", "/dupattas"],
+    ["Men's Corner", "/mens-corner"], ["Materials", "/materials"],
+];
+
+const SUB_CATEGORIES = ["traditional", "borderless", "fancy kanjivarams", "exclusives"];
+
+// The fallback renders the full grid, so products are in the server HTML before the URL is read.
+export default function ProductListing(props: ProductListingProps) {
+    return (
+        <Suspense fallback={<ListingView {...props} categoryParam={null} queryParam="" />}>
+            <ListingWithParams {...props} />
+        </Suspense>
+    );
+}
+
+function ListingWithParams(props: ProductListingProps) {
+    const searchParams = useSearchParams();
+    return <ListingView {...props} categoryParam={searchParams.get("category")} queryParam={searchParams.get("q") ?? ""} />;
+}
+
+function ListingView({ initialCategory, categoryParam, queryParam }: ProductListingProps & { categoryParam: string | null; queryParam: string }) {
+    const { addToCart } = useCart();
+    const activeCategory = initialCategory || categoryParam;
+    const [sort, setSort] = useState("");
+    const [showFilters, setShowFilters] = useState(false);
+    const [addedId, setAddedId] = useState<string | null>(null);
     const [filters, setFilters] = useState({ ...NO_FILTERS, query: queryParam });
     const [lastQueryParam, setLastQueryParam] = useState(queryParam);
     const [quickViewId, setQuickViewId] = useState<string | null>(null);
@@ -33,12 +73,17 @@ export default function ProductListing({ initialCategory }: ProductListingProps)
     const categoryProducts = activeCategory
         ? products.filter((p) => matchesCategory(p, activeCategory))
         : products;
-    const filteredProducts = applyFilters(categoryProducts, filters);
+    const matches = applyFilters(categoryProducts, filters);
+    const filteredProducts = sort === "newest"
+        ? [...matches].sort((a, b) => Number(b.tags.includes("New")) - Number(a.tags.includes("New")))
+        : sort
+            ? [...matches].sort((a, b) => (sort === "low" ? a.price - b.price : b.price - a.price))
+            : matches;
     const typeOptions = [...new Set(categoryProducts.map((p) => p.category))];
     const fabricOptions = [...new Set(categoryProducts.map(fabricOf))].sort();
     const hasFilters = Object.values(filters).some(Boolean);
     const quickViewProduct = products.find((p) => p.id === quickViewId);
-    const fieldClass = "min-h-11 w-full border border-[var(--border)] bg-white px-3 text-sm text-[var(--charcoal)] focus:outline-none focus:ring-2 focus:ring-[var(--gold)]";
+    const fieldClass = "h-12 w-full rounded-[2px] border border-[var(--border-warm)] bg-white px-3 text-sm text-[var(--charcoal)] focus:outline-none focus:ring-2 focus:ring-[var(--gold)]";
 
     const titleKey = activeCategory?.toLowerCase().replace(/-/g, " ");
     const collectionTitle = titleKey === "wedding"
@@ -49,11 +94,24 @@ export default function ProductListing({ initialCategory }: ProductListingProps)
                 ? "Soft Silks"
                 : titleKey === "gifts"
                     ? "Gift Collections"
-                    : activeCategory || "The Heritage Collection";
+                    : titleKey === "new"
+                        ? "What's New"
+                        : activeCategory || "The Heritage Collection";
+    const intro = titleKey ? INTRO[titleKey] : undefined;
+    const parent = titleKey && SUB_CATEGORIES.includes(titleKey) ? { label: "Kanchipuram", href: "/kanchipuram" } : null;
+    const isThin = Boolean(intro) && categoryProducts.length <= 2;
 
     return (
         <div className="pt-header pb-24 min-h-[75vh]">
             <div className="container mx-auto px-6 lg:px-12">
+
+                {activeCategory && (
+                    <nav aria-label="Breadcrumb" className="mb-6 text-[11.5px] uppercase tracking-[0.2em] text-[var(--charcoal-muted)]">
+                        <Link href="/">Home</Link>
+                        {parent && <> <span className="mx-2">/</span> <Link href={parent.href}>{parent.label}</Link></>}
+                        <span className="mx-2">/</span> <span aria-current="page" className="text-[var(--navy)]">{collectionTitle}</span>
+                    </nav>
+                )}
 
                 {/* Header */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-16">
@@ -66,15 +124,26 @@ export default function ProductListing({ initialCategory }: ProductListingProps)
                         <h1 className="font-serif text-4xl lg:text-5xl font-light leading-none tracking-tight text-[var(--charcoal)]">
                             {collectionTitle}
                         </h1>
+                        {intro && <p className="max-w-xl text-[var(--charcoal-muted)]">{intro}</p>}
                     </div>
 
                     <div className="text-sm leading-relaxed text-[var(--charcoal-muted)] font-medium md:pb-1">
-                        Showing {filteredProducts.length} {filteredProducts.length === 1 ? "weave" : "weaves"}
+                        Showing {filteredProducts.length} {filteredProducts.length === 1 ? "piece" : "pieces"}
                     </div>
                 </div>
 
+                {/* Mobile category chips */}
+                <nav aria-label="Categories" className="-mx-6 mb-4 flex gap-2 overflow-x-auto px-6 pb-2 lg:hidden">
+                    {CHIPS.map(([label, href]) => (
+                        <Link key={href} href={href} className="flex min-h-11 shrink-0 items-center rounded-full border border-[var(--border-warm)] bg-white px-4 text-xs text-[var(--navy)]">{label}</Link>
+                    ))}
+                </nav>
+                <button type="button" onClick={() => setShowFilters(!showFilters)} aria-expanded={showFilters} aria-controls="listing-filters" className="mb-4 h-12 w-full rounded-[2px] border border-[var(--navy)] text-xs uppercase tracking-[0.16em] text-[var(--navy)] sm:hidden">
+                    Filter &amp; Sort
+                </button>
+
                 {/* Search + Filters */}
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_auto] mb-12">
+                <div id="listing-filters" className={`${showFilters ? "grid" : "hidden"} gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr_auto] mb-12`}>
                     <input
                         type="search"
                         value={filters.query}
@@ -94,6 +163,12 @@ export default function ProductListing({ initialCategory }: ProductListingProps)
                     <select aria-label="Filter by fabric" value={filters.fabric} onChange={(e) => setFilters({ ...filters, fabric: e.target.value })} className={fieldClass}>
                         <option value="">All fabrics</option>
                         {fabricOptions.map((fabric) => <option key={fabric} value={fabric}>{fabric}</option>)}
+                    </select>
+                    <select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value)} className={fieldClass}>
+                        <option value="">Featured</option>
+                        <option value="newest">Newest</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
                     </select>
                     <button
                         onClick={() => setFilters(NO_FILTERS)}
@@ -135,7 +210,7 @@ export default function ProductListing({ initialCategory }: ProductListingProps)
 
                         <div>
                             <h2 className="font-serif text-lg mb-4 text-[var(--navy)]">Craftsmanship</h2>
-                            <ul className="space-y-2 text-xs text-[var(--charcoal-light)]">
+                            <ul className="space-y-2 rounded border border-[var(--border-warm)] bg-white p-4 text-xs text-[var(--charcoal-light)]">
                                 <li className="flex items-center gap-2">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[var(--gold)]" />
                                     <span>Silk Mark Authorized</span>
@@ -155,49 +230,53 @@ export default function ProductListing({ initialCategory }: ProductListingProps)
                     {/* Product Grid */}
                     <div className="lg:col-span-3">
                         {filteredProducts.length > 0 ? (
-                            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
                                 {filteredProducts.map((product, index) => (
-                                    <div key={product.id} className="group flex flex-col h-full bg-white p-4 border border-[var(--border)] rounded-sm hover:shadow-lg transition-all duration-300">
+                                    <div key={product.id} className="group flex flex-col h-full relative bg-white p-2 sm:p-4 border border-[var(--border-warm)] rounded hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
                                         <Link href={`/shop/product/${product.id}`} className="block relative aspect-[3/4] bg-[var(--greige)] overflow-hidden mb-4">
                                             <div className="absolute inset-0 bg-gray-100">
                                                 {product.images[0] && (
-                                                    <Image src={product.images[0]} alt={product.name} fill priority={index < 3} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+                                                    <Image src={product.images[0]} alt={product.name} fill priority={index < 3} sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
                                                 )}
                                             </div>
                                         </Link>
                                         <button
                                             onClick={() => setQuickViewId(product.id)}
-                                            className="-mt-2 mb-3 min-h-11 text-[10px] uppercase tracking-[0.2em] text-[var(--navy)] underline underline-offset-4 hover:text-[var(--gold-text)] transition-colors"
+                                            className="-mt-2 mb-3 min-h-11 text-[11.5px] uppercase tracking-[0.2em] text-[var(--navy)] underline underline-offset-4 lg:absolute lg:inset-x-8 lg:top-[45%] lg:z-10 lg:m-0 lg:bg-white/95 lg:no-underline lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100 transition-opacity"
                                         >
                                             Quick View
                                         </button>
 
                                         <div className="flex-1 flex flex-col justify-between">
                                             <div>
-                                                <span className="text-[10px] uppercase tracking-widest text-[var(--gold-text)] font-semibold block mb-1">
+                                                <span className="text-[11.5px] uppercase tracking-widest text-[var(--gold-text)] font-semibold block mb-1">
                                                     {product.category}
                                                 </span>
-                                                <h2 className="font-serif text-lg text-[var(--navy)] group-hover:text-[var(--gold-text)] transition-colors line-clamp-1">
+                                                <h2 className="font-serif text-base sm:text-xl text-[var(--navy)] group-hover:text-[var(--gold-text)] transition-colors line-clamp-2">
                                                     <Link href={`/shop/product/${product.id}`}>
                                                         {product.name}
                                                     </Link>
                                                 </h2>
-                                                <p className="text-sm font-semibold text-[var(--charcoal)] mt-2">
+                                                <p className="text-sm font-semibold tabular-nums text-[var(--charcoal)] mt-2">
                                                     ₹{product.price.toLocaleString('en-IN')}
                                                 </p>
                                             </div>
 
                                             <button
-                                                onClick={() => addToCart({
-                                                    id: product.id,
-                                                    name: product.name,
-                                                    price: product.price,
-                                                    image: product.images[0] || '',
-                                                    category: product.category
-                                                })}
-                                                className="w-full mt-4 py-3 bg-[var(--navy)] text-white text-[10px] uppercase tracking-[0.2em] font-medium hover:bg-[var(--gold)] hover:text-[var(--navy)] transition-all duration-300"
+                                                onClick={() => {
+                                                    addToCart({
+                                                        id: product.id,
+                                                        name: product.name,
+                                                        price: product.price,
+                                                        image: product.images[0] || '',
+                                                        category: product.category
+                                                    });
+                                                    setAddedId(product.id);
+                                                    setTimeout(() => setAddedId(null), 1500);
+                                                }}
+                                                className="w-full mt-4 h-12 rounded-[2px] bg-[var(--navy)] text-white text-[11.5px] uppercase tracking-[0.2em] font-medium hover:bg-[var(--gold)] hover:text-[var(--navy)] transition-all duration-300"
                                             >
-                                                Add to Bag
+                                                {addedId === product.id ? "Added ✓" : "Add to Bag"}
                                             </button>
                                         </div>
                                     </div>
@@ -227,6 +306,19 @@ export default function ProductListing({ initialCategory }: ProductListingProps)
                         )}
                     </div>
                 </div>
+                {isThin && (
+                    <>
+                        <div className="mt-16 rounded border border-[var(--border-warm)] bg-white p-8 text-center">
+                            <h2 className="font-serif text-2xl text-[var(--navy)]">About this weave</h2>
+                            <p className="mx-auto mt-2 max-w-xl text-[var(--charcoal-light)]">{intro}</p>
+                            <p className="mt-4 text-sm">
+                                Looking for a specific weave?{" "}
+                                <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[var(--navy)]">Talk to our WhatsApp concierge</a>
+                            </p>
+                        </div>
+                        <RelatedProducts title="You may also like" excludeIds={categoryProducts.map((p) => p.id)} />
+                    </>
+                )}
             </div>
             {quickViewProduct && (
                 <QuickViewDialog product={quickViewProduct} onClose={() => setQuickViewId(null)} />

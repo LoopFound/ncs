@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
+  alternates: { canonical: "/policies/terms" },
   title: "Terms & Conditions of Service",
   description: "Terms and conditions governing the purchase and ownership of NCS Santhanam handcrafted silk sarees.",
 };
@@ -30,30 +31,30 @@ export default function TermsPolicyPage() {
         </div>
 
         <div className="space-y-8 text-[var(--text-body)]">
-          <section className="bg-white p-8 rounded-xl border border-[var(--border)] shadow-xs">
+          <section className="bg-white p-8 rounded border border-[var(--border-warm)] shadow-xs">
             <h2 className="font-serif text-2xl text-[var(--navy)] mb-3">1. Authenticity & Silk Mark Guarantee</h2>
-            <p className="text-sm leading-relaxed">
+            <p className="text-base leading-[1.7]">
               Every pure silk saree sold by NCS Santhanam bears an authorized <strong>Silk Mark</strong> tag from the Central Silk Board of India. We warrant that our handloom sarees are woven from 100% natural mulberry silk and authentic zari as described.
             </p>
           </section>
 
-          <section className="bg-white p-8 rounded-xl border border-[var(--border)] shadow-xs">
+          <section className="bg-white p-8 rounded border border-[var(--border-warm)] shadow-xs">
             <h2 className="font-serif text-2xl text-[var(--navy)] mb-3">2. Color Display & Natural Dye Variations</h2>
-            <p className="text-sm leading-relaxed">
+            <p className="text-base leading-[1.7]">
               While we capture all photographs under calibrated studio lighting to reflect real silk tones, slight variations in color perception may occur depending on your screen resolution and ambient lighting conditions. Hand-dyed silk threads possess unique natural lustre that shifts subtly with light angle.
             </p>
           </section>
 
-          <section className="bg-white p-8 rounded-xl border border-[var(--border)] shadow-xs">
+          <section className="bg-white p-8 rounded border border-[var(--border-warm)] shadow-xs">
             <h2 className="font-serif text-2xl text-[var(--navy)] mb-3">3. Pricing & Taxes</h2>
-            <p className="text-sm leading-relaxed">
+            <p className="text-base leading-[1.7]">
               All prices shown on the website for deliveries within India include applicable Goods & Services Tax (GST). For international orders, local customs duties or entry charges levied at destination are payable directly by the recipient.
             </p>
           </section>
 
-          <section className="bg-white p-8 rounded-xl border border-[var(--border)] shadow-xs">
+          <section className="bg-white p-8 rounded border border-[var(--border-warm)] shadow-xs">
             <h2 className="font-serif text-2xl text-[var(--navy)] mb-3">4. Intellectual Property</h2>
-            <p className="text-sm leading-relaxed">
+            <p className="text-base leading-[1.7]">
               All imagery, motifs, branding, weave descriptions, and digital assets on this website are the proprietary intellectual property of NCS Santhanam Silks (Est. 1975) and may not be reproduced without written permission.
             </p>
           </section>

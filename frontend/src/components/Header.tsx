@@ -9,7 +9,7 @@ import { motion, AnimatePresence } from "framer-motion";
 const navItems = [
     { label: "Wedding", href: "/wedding" },
     { label: "Kanchipuram", href: "/kanchipuram" },
-    { label: "Soft silk", href: "/soft-silk" },
+    { label: "Soft Silk", href: "/soft-silk" },
     { label: "Gift Sarees", href: "/gift-sarees" },
     { label: "Pavadas", href: "/pavadas" },
     { label: "Dupattas", href: "/dupattas" },
@@ -45,17 +45,28 @@ export default function Header() {
     }, []);
 
     useEffect(() => {
-        document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
-        return () => { document.body.style.overflow = ""; };
+        if (!isMobileMenuOpen) return;
+        const opener = document.activeElement as HTMLElement | null;
+        const behind = [...document.querySelectorAll<HTMLElement>("main, footer")];
+        const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setIsMobileMenuOpen(false); };
+        document.body.style.overflow = "hidden";
+        behind.forEach((el) => { el.inert = true; });
+        window.addEventListener("keydown", onKey);
+        return () => {
+            document.body.style.overflow = "";
+            behind.forEach((el) => { el.inert = false; });
+            window.removeEventListener("keydown", onKey);
+            opener?.focus();
+        };
     }, [isMobileMenuOpen]);
 
     return (
         <>
             <header
                 className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 ${isScrolled || pathname !== "/"
-                    ? "bg-[var(--navy)]/95 backdrop-blur-sm shadow-sm"
+                    ? "bg-[var(--navy)]/95 backdrop-blur-sm"
                     : "bg-transparent"
-                    }`}
+                    } ${isScrolled ? "shadow-[0_6px_24px_rgba(7,19,51,0.25)]" : ""}`}
             >
                 <div className="container mx-auto px-6 lg:px-8 2xl:px-12 flex items-center justify-between h-20 lg:h-24 gap-1 sm:gap-4">
 
@@ -65,14 +76,14 @@ export default function Header() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ duration: 0.6 }}
-                            className="flex items-center"
+                            className="flex items-center rounded-[2px] border border-[#D4AF37]/45 bg-[var(--logo-aubergine)] p-1"
                         >
                             <Image
                                 src="/logo1.jpg"
                                 alt="NCS Santhanam"
                                 width={180}
                                 height={60}
-                                className="h-12 lg:h-16 w-auto object-contain"
+                                className="h-10 lg:h-14 w-auto object-contain"
                                 priority
                             />
                         </motion.div>
@@ -93,7 +104,8 @@ export default function Header() {
                                 >
                                     <Link
                                         href={item.href}
-                                        className="flex items-center whitespace-nowrap text-[0.58rem] font-bold uppercase tracking-wider text-[var(--navy)] transition-colors duration-300 hover:text-[var(--gold-text)] 2xl:text-[0.7rem]"
+                                        aria-current={pathname === item.href ? "page" : undefined}
+                                        className={`relative flex items-center whitespace-nowrap py-1 text-[0.58rem] font-bold uppercase tracking-wider transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-[var(--gold)] after:transition-transform after:duration-200 hover:text-[var(--gold-text)] hover:after:scale-x-100 2xl:text-[0.7rem] ${pathname === item.href || pathname.startsWith(`${item.href}/`) ? "text-[var(--gold-text)] after:scale-x-100" : "text-[var(--navy)] after:scale-x-0"}`}
                                     >
                                         {item.label}
                                     </Link>
@@ -128,7 +140,7 @@ export default function Header() {
                             </button>
                             <Link
                                 href={isSignedIn ? "/account" : "/login"}
-                                aria-label={isSignedIn ? "My account" : undefined}
+                                aria-label={isSignedIn ? "My account" : "Log In to your account"}
                                 className="flex items-center gap-2 text-xs uppercase tracking-widest font-medium text-[var(--navy)] hover:text-[var(--gold)] transition-colors"
                             >
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useCart } from "@/context/CartContext";
 import { PLACEHOLDER_NAME, useSession } from "@/context/SessionContext";
 import Link from "next/link";
+import StoreLinks from "@/components/StoreLinks";
 import { useRouter } from "next/navigation";
 import { products } from "@/data/mock";
 import {
@@ -360,6 +361,7 @@ export default function CheckoutPage() {
         <button type="button" onClick={() => window.location.reload()} className={ctaClass}>
           Try Again
         </button>
+        <StoreLinks />
       </CenteredCard>
     );
   }

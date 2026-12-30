@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { faqs } from "@/data/faqs";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
@@ -7,5 +8,15 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.flatMap((g) => g.questions.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } }))),
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      {children}
+    </>
+  );
 }

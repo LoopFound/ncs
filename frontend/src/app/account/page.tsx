@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import StoreLinks from "@/components/StoreLinks";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useSession } from "@/context/SessionContext";
@@ -69,6 +70,7 @@ export default function AccountPage() {
           <button type="button" onClick={() => window.location.reload()} className={primaryClass}>
             Try Again
           </button>
+          <StoreLinks />
         </div>
       </div>
     );

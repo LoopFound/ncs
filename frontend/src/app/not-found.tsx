@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import RelatedProducts from "@/components/shop/RelatedProducts";
 
 export default function NotFound() {
   return (
@@ -60,6 +61,11 @@ export default function NotFound() {
           </Link>
         </motion.div>
 
+        <form action="/shop" role="search" className="mb-10 flex gap-2">
+          <input type="search" name="q" aria-label="Search products" placeholder="Search sarees, silks and weaves" className="h-12 min-w-0 flex-1 rounded-[2px] border border-[var(--border-warm)] bg-white px-4 text-sm" />
+          <button type="submit" className="h-12 rounded-[2px] bg-[var(--navy)] px-6 text-xs uppercase tracking-widest text-white">Search</button>
+        </form>
+
         {/* Quick Links Card */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -97,6 +103,7 @@ export default function NotFound() {
             </Link>
           </div>
         </motion.div>
+        <RelatedProducts title="Featured Pieces" />
       </div>
     </div>
   );

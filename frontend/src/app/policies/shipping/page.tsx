@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
+  alternates: { canonical: "/policies/shipping" },
   title: "Shipping & Delivery Policy",
   description: "Learn about our complimentary insured domestic delivery and worldwide international shipping for authentic Kanchipuram silk sarees.",
 };
@@ -32,11 +33,11 @@ export default function ShippingPolicyPage() {
 
         {/* Content Sections */}
         <div className="prose prose-navy max-w-none space-y-10 text-[var(--text-body)]">
-          <section className="bg-white p-8 rounded-xl border border-[var(--border)] shadow-xs">
+          <section className="bg-white p-8 rounded border border-[var(--border-warm)] shadow-xs">
             <h2 className="font-serif text-2xl text-[var(--navy)] mb-4">
               1. Domestic Shipping (Within India)
             </h2>
-            <p className="text-sm leading-relaxed mb-4 text-[var(--text-body)]">
+            <p className="text-base leading-[1.7] mb-4 text-[var(--text-body)]">
               We provide <strong>Complimentary Insured Shipping</strong> on all domestic orders across India. Every parcel is dispatched via trusted premium express courier partners (Blue Dart, DTDC, and Delhivery) in moisture-resistant, tamper-evident archival packaging.
             </p>
             <ul className="list-disc pl-5 text-sm space-y-2 text-[var(--text-body)]/80">
@@ -46,11 +47,11 @@ export default function ShippingPolicyPage() {
             </ul>
           </section>
 
-          <section className="bg-white p-8 rounded-xl border border-[var(--border)] shadow-xs">
+          <section className="bg-white p-8 rounded border border-[var(--border-warm)] shadow-xs">
             <h2 className="font-serif text-2xl text-[var(--navy)] mb-4">
               2. International Worldwide Shipping
             </h2>
-            <p className="text-sm leading-relaxed mb-4 text-[var(--text-body)]">
+            <p className="text-base leading-[1.7] mb-4 text-[var(--text-body)]">
               We proudly ship our authentic Kanchipuram weaves to over 40 countries, including the United States, United Kingdom, Canada, Australia, Singapore, UAE, and the European Union via DHL Express and FedEx.
             </p>
             <ul className="list-disc pl-5 text-sm space-y-2 text-[var(--text-body)]/80">
@@ -60,20 +61,20 @@ export default function ShippingPolicyPage() {
             </ul>
           </section>
 
-          <section className="bg-white p-8 rounded-xl border border-[var(--border)] shadow-xs">
+          <section className="bg-white p-8 rounded border border-[var(--border-warm)] shadow-xs">
             <h2 className="font-serif text-2xl text-[var(--navy)] mb-4">
               3. Order Tracking & Real-Time Updates
             </h2>
-            <p className="text-sm leading-relaxed text-[var(--text-body)]">
+            <p className="text-base leading-[1.7] text-[var(--text-body)]">
               As soon as your package departs our Kanchipuram showroom, you will receive an SMS and email notification containing the AWB tracking number and direct live tracking link.
             </p>
           </section>
 
-          <section className="bg-white p-8 rounded-xl border border-[var(--border)] shadow-xs">
+          <section className="bg-white p-8 rounded border border-[var(--border-warm)] shadow-xs">
             <h2 className="font-serif text-2xl text-[var(--navy)] mb-4">
               4. Damaged or Tampered Parcels
             </h2>
-            <p className="text-sm leading-relaxed text-[var(--text-body)]">
+            <p className="text-base leading-[1.7] text-[var(--text-body)]">
               If the exterior packaging appears visibly damaged, torn, or unsealed upon delivery, please do not accept the package. Take photographs and notify our concierge immediately at <a href="mailto:concierge@ncsanthanam.in" className="text-[var(--gold-text)] font-semibold underline">concierge@ncsanthanam.in</a> or WhatsApp at <a href="https://wa.me/919876543210" className="text-[var(--gold-text)] font-semibold underline">+91 98765 43210</a>.
             </p>
           </section>

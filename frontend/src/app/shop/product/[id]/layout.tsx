@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { products } from "@/data/mock";
+import { SITE_URL } from "@/lib/site";
 
 type Props = {
   params: Promise<{ id: string }>;
   children: ReactNode;
 };
+
+// Only known ids and slugs exist, so anything else is a real 404 instead of a 200.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return products.flatMap((p) => [{ id: p.id }, { id: p.slug }]);
+}
 
 export async function generateMetadata({ params }: Pick<Props, "params">): Promise<Metadata> {
   const { id } = await params;
@@ -40,7 +48,8 @@ export default async function ProductLayout({ params, children }: Props) {
               "@type": "Product",
               name: product.name,
               description: product.description,
-              image: product.images,
+              image: product.images.map((src) => `${SITE_URL}${src}`),
+              brand: { "@type": "Brand", name: "NCS Santhanam" },
               category: product.category,
               offers: { "@type": "Offer", price: product.price, priceCurrency: "INR" },
             }).replace(/</g, "\\u003c"),

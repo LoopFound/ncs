@@ -7,7 +7,7 @@ import { brandStats } from "@/data/brandStats";
 
 export default function BrandStorySection() {
     return (
-        <section className="py-24 lg:py-32 textile-paisley overflow-x-clip">
+        <section className="py-16 lg:py-28 textile-paisley motif-soft overflow-x-clip">
             <div className="container mx-auto px-6 lg:px-12">
                 <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
                     {/* Image */}
@@ -19,9 +19,10 @@ export default function BrandStorySection() {
                         className="relative"
                     >
                         <div className="aspect-[4/5] bg-[var(--white)] relative overflow-hidden border border-[var(--grey-light)]">
-                            {/* Heritage Image */}
+                            {/* Heritage Image. Repeats the Kanchipuram Classics card: swap in a
+                                separate loom or zari photo once the business supplies one. */}
                             <Image
-                                src="/images/collections/kanchipuram.png"
+                                src="/images/collections/kanchipuram.webp"
                                 alt="Heritage Handloom"
                                 fill
                                 sizes="(min-width: 1024px) 50vw, 100vw"
@@ -40,7 +41,8 @@ export default function BrandStorySection() {
                             transition={{ duration: 0.6, delay: 0.4 }}
                             className="absolute -bottom-6 -left-6 lg:-bottom-8 lg:-left-8 w-28 h-28 lg:w-36 lg:h-36 bg-[var(--navy)] flex flex-col items-center justify-center shadow-xl"
                         >
-                            <span className="text-[var(--gold-text)] text-xs tracking-[0.2em] uppercase mb-1">Since</span>
+                            <span aria-hidden="true" className="absolute inset-2 border border-[var(--gold)]/70" />
+                            <span className="text-[#D4AF37] text-xs tracking-[0.2em] uppercase mb-1">Since</span>
                             <span className="font-serif text-3xl lg:text-4xl text-white">1975</span>
                         </motion.div>
                     </motion.div>

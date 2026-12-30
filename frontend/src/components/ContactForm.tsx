@@ -6,7 +6,7 @@ import { products } from "@/data/mock";
 import { sendContactMessage } from "@/lib/api";
 import { CONTACT_LIMITS, ENQUIRY_EMAIL, validateEnquiry, type Enquiry } from "@/lib/enquiry";
 
-const fieldClass = "w-full bg-white border border-[var(--border)] px-4 py-3 text-[var(--charcoal)] focus:outline-none focus:border-[var(--gold)] transition-colors";
+const fieldClass = "w-full min-h-12 rounded-[2px] bg-[var(--ivory)] border border-[var(--border-warm)] px-4 py-3 text-[var(--charcoal)] focus:outline-none focus:ring-2 focus:ring-[var(--gold)] transition-colors";
 const labelClass = "block text-xs uppercase tracking-wider text-[var(--charcoal-muted)] mb-2";
 const errorTextClass = "mt-1 text-xs text-[var(--maroon)]";
 

@@ -1,4 +1,16 @@
+"use client";
+
+import { useEffect, useSyncExternalStore } from "react";
+
+const KEY = "ncs-loader-seen";
+const subscribe = () => () => {};
+
 export default function Loading() {
+  const seen = useSyncExternalStore(subscribe, () => sessionStorage.getItem(KEY) !== null, () => false);
+  // Marked on leaving, so the first loader stays up for as long as it is needed.
+  useEffect(() => () => sessionStorage.setItem(KEY, "1"), []);
+  if (seen) return <div className="min-h-[70vh]" />;
+
   return (
     <div className="min-h-[70vh] flex flex-col items-center justify-center p-6">
       <div className="relative w-16 h-16 flex items-center justify-center mb-4">

@@ -38,10 +38,13 @@ export default function Footer() {
                                 <span className="!text-[#E5C158] font-semibold">Hours:</span> Mon – Sat: 10:00 AM – 8:00 PM | Sun: 10:00 AM – 2:00 PM
                             </p>
                             <p className="!text-sm !leading-relaxed !text-[#E2E8F0]">
-                                <span className="!text-[#E5C158] font-semibold">Phone:</span> +91 98765 43210
+                                <span className="!text-[#E5C158] font-semibold">Phone:</span>{" "}
+                                {/* Placeholder-looking number: the business should confirm it. */}
+                                <a href="tel:+919876543210" className="inline-block py-1">+91 98765 43210</a>
                             </p>
                             <p className="!text-sm !leading-relaxed !text-[#E2E8F0] break-words">
-                                <span className="!text-[#E5C158] font-semibold">Email:</span> concierge@ncsanthanam.in
+                                <span className="!text-[#E5C158] font-semibold">Email:</span>{" "}
+                                <a href="mailto:concierge@ncsanthanam.in" className="inline-block py-1">concierge@ncsanthanam.in</a>
                             </p>
                         </div>
 
@@ -51,7 +54,7 @@ export default function Footer() {
                                 href="https://wa.me/919876543210"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-[#D4AF37]/50 bg-white/10 text-xs !text-[#FAF7F0] hover:!text-[#E5C158] hover:border-[#E5C158] transition-colors font-medium shadow-xs"
+                                className="inline-flex items-center gap-2.5 px-4 py-2 min-h-11 rounded-full border border-[#D4AF37] text-xs !text-[#FAF7F0] hover:bg-[#D4AF37] hover:!text-[#0B1B4D] transition-colors font-medium shadow-xs"
                             >
                                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0" />
                                 <span>WhatsApp Concierge & Video Shopping</span>
@@ -65,34 +68,34 @@ export default function Footer() {
                             <span>Collections</span>
                             <span className="h-px w-6 bg-[#D4AF37]" />
                         </h3>
-                        <ul className="space-y-4 text-sm">
+                        <ul className="space-y-1 sm:space-y-4 text-sm">
                             <li>
-                                <Link href="/wedding" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-block">
+                                <Link href="/wedding" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-flex min-h-11 items-center sm:min-h-0">
                                     Wedding Silks
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/kanchipuram" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-block">
+                                <Link href="/kanchipuram" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-flex min-h-11 items-center sm:min-h-0">
                                     Kanchipuram Classics
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/soft-silk" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-block">
+                                <Link href="/soft-silk" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-flex min-h-11 items-center sm:min-h-0">
                                     Soft Silks
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/gift-sarees" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-block">
+                                <Link href="/gift-sarees" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-flex min-h-11 items-center sm:min-h-0">
                                     Gift Sarees
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/new" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-block">
+                                <Link href="/new" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-flex min-h-11 items-center sm:min-h-0">
                                     New Arrivals
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/mens-corner" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-block">
+                                <Link href="/mens-corner" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-flex min-h-11 items-center sm:min-h-0">
                                     Men&apos;s Corner & Dhotis
                                 </Link>
                             </li>
@@ -105,35 +108,40 @@ export default function Footer() {
                             <span>Client Care</span>
                             <span className="h-px w-6 bg-[#D4AF37]" />
                         </h3>
-                        <ul className="space-y-4 text-sm">
+                        <ul className="space-y-1 sm:space-y-4 text-sm">
                             <li>
-                                <Link href="/about" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-block">
+                                <Link href="/about" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-flex min-h-11 items-center sm:min-h-0">
                                     Our Heritage & Story
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/contact" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-block">
+                                <Link href="/contact" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-flex min-h-11 items-center sm:min-h-0">
                                     Visit Kanchipuram Showroom
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/faq" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-block">
+                                <Link href="/faq" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-flex min-h-11 items-center sm:min-h-0">
                                     Care Guide & FAQs
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/policies/shipping" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-block">
+                                <Link href="/policies/shipping" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-flex min-h-11 items-center sm:min-h-0">
                                     Shipping & Delivery Policy
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/policies/returns" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-block">
+                                <Link href="/policies/returns" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-flex min-h-11 items-center sm:min-h-0">
                                     Returns & Exchange Policy
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/policies/privacy" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-block">
+                                <Link href="/policies/privacy" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-flex min-h-11 items-center sm:min-h-0">
                                     Privacy Policy
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/policies/terms" className="!text-[#E2E8F0] hover:!text-[#E5C158] transition-colors inline-flex min-h-11 items-center sm:min-h-0">
+                                    Terms of Service
                                 </Link>
                             </li>
                         </ul>
@@ -150,7 +158,7 @@ export default function Footer() {
                         aria-label="Back to top"
                         className="min-h-11 flex items-center gap-2 !text-[#E5C158] hover:!text-white transition-colors cursor-pointer"
                     >
-                        <span className="uppercase tracking-[0.2em] text-[10px] font-semibold">Back to Top</span>
+                        <span className="uppercase tracking-[0.2em] text-[11.5px] font-semibold">Back to Top</span>
                         <svg
                             width="14"
                             height="14"

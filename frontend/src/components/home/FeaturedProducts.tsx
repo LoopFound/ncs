@@ -12,7 +12,7 @@ const products = [
         originalPrice: "₹52,000",
         category: "Wedding Collection",
         href: "/shop/product/p1",
-        image: "/images/collections/Gemini_Generated_Image_a504fwa504fwa504.png",
+        image: "/images/collections/Gemini_Generated_Image_a504fwa504fwa504.webp",
     },
     {
         id: 2,
@@ -20,7 +20,7 @@ const products = [
         price: "₹38,000",
         category: "Kanchipuram",
         href: "/shop/product/p2",
-        image: "/images/collections/Gemini_Generated_Image_bhmtv9bhmtv9bhmt.png",
+        image: "/images/collections/Gemini_Generated_Image_bhmtv9bhmtv9bhmt.webp",
     },
     {
         id: 3,
@@ -28,7 +28,7 @@ const products = [
         price: "₹18,500",
         category: "Soft Silk",
         href: "/shop/product/p3",
-        image: "/images/collections/Gemini_Generated_Image_vdqny5vdqny5vdqn.png",
+        image: "/images/collections/Gemini_Generated_Image_vdqny5vdqny5vdqn.webp",
     },
     {
         id: 4,
@@ -36,7 +36,7 @@ const products = [
         price: "₹55,000",
         category: "Wedding Collection",
         href: "/shop/product/p4",
-        image: "/images/collections/Gemini_Generated_Image_vkgvmnvkgvmnvkgv.png",
+        image: "/images/collections/Gemini_Generated_Image_vkgvmnvkgvmnvkgv.webp",
     },
 ];
 
@@ -63,7 +63,7 @@ const itemVariants = {
 
 export default function FeaturedProducts() {
     return (
-        <section className="py-24 lg:py-32 textile-butta">
+        <section className="py-16 lg:py-28 textile-butta motif-soft">
             <div className="container mx-auto px-6 lg:px-12">
                 {/* Section Header */}
                 <motion.div
@@ -127,30 +127,26 @@ export default function FeaturedProducts() {
 
                                     {/* Quick View Overlay */}
                                     <div className="absolute inset-0 bg-[var(--navy)]/0 group-hover:bg-[var(--navy)]/20 transition-colors duration-300 flex items-center justify-center">
-                                        <motion.span
-                                            initial={{ opacity: 0, y: 10 }}
-                                            whileHover={{ opacity: 1, y: 0 }}
-                                            className="opacity-0 group-hover:opacity-100 text-white text-xs tracking-[0.2em] uppercase px-6 py-3 border border-white/50 transition-opacity duration-300"
-                                        >
+                                        <span className="translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 text-white text-xs tracking-[0.2em] uppercase px-6 py-3 border border-white/50 transition-all duration-300">
                                             View Details
-                                        </motion.span>
+                                        </span>
                                     </div>
                                 </div>
 
                                 {/* Product Info */}
                                 <div className="text-center">
-                                    <p className="text-[10px] tracking-[0.2em] uppercase text-[var(--text-muted)] mb-2">
+                                    <p className="text-[11.5px] tracking-[0.2em] uppercase text-[var(--text-muted)] mb-2">
                                         {product.category}
                                     </p>
-                                    <h3 className="font-serif text-lg text-[var(--navy)] mb-2 group-hover:text-[var(--gold)] transition-colors duration-300">
+                                    <h3 className="font-serif text-xl text-[var(--navy)] mb-2 group-hover:text-[var(--gold)] transition-colors duration-300">
                                         {product.name}
                                     </h3>
-                                    <div className="flex items-center justify-center gap-2">
+                                    <div className="flex items-center justify-center gap-2 tabular-nums">
                                         <span className="text-sm text-[var(--navy)] font-medium">
                                             {product.price}
                                         </span>
                                         {product.originalPrice && (
-                                            <span className="text-sm text-[var(--text-muted)] line-through">
+                                            <span className="text-sm text-[var(--ink-muted)] line-through">
                                                 {product.originalPrice}
                                             </span>
                                         )}

@@ -31,7 +31,7 @@ export default function NewsletterSection() {
     };
 
     return (
-        <section className="py-20 lg:py-28 bg-[#09173E] textile-night text-white relative overflow-hidden border-t border-[var(--gold)]/10">
+        <section className="py-16 lg:py-28 bg-[#09173E] textile-night motif-soft text-white relative overflow-hidden border-t border-[var(--gold)]/10">
             <div className="container mx-auto px-6 lg:px-12 relative z-10">
                 <motion.div
                     initial={{ opacity: 0, y: 25 }}
@@ -55,7 +55,7 @@ export default function NewsletterSection() {
                         </svg>
                     </div>
 
-                    <span className="text-[10px] uppercase tracking-[0.3em] text-[#D4AF37] font-semibold block mb-2">
+                    <span className="text-[11.5px] uppercase tracking-[0.3em] text-[#D4AF37] font-semibold block mb-2">
                         The Silk Circle
                     </span>
 
@@ -84,18 +84,18 @@ export default function NewsletterSection() {
                             aria-label="Email address"
                             aria-invalid={status.kind === "failed" ? true : undefined}
                             placeholder="Enter your email address"
-                            className="flex-1 bg-white/5 border border-white/20 px-5 py-3.5 rounded text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#D4AF37]"
+                            className="h-12 sm:flex-1 bg-white/5 border border-white/20 px-5 rounded-[2px] text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#D4AF37]"
                         />
                         <button
                             type="submit"
                             disabled={status.kind === "sending"}
-                            className="px-7 py-3.5 bg-[#D4AF37] text-[#08153A] text-xs tracking-[0.2em] uppercase font-bold rounded shadow-md shrink-0 hover:bg-[#E5C158] transition-colors disabled:cursor-wait disabled:opacity-60"
+                            className="h-12 px-7 bg-[#D4AF37] text-[#08153A] text-xs tracking-[0.2em] uppercase font-bold rounded-[2px] shadow-md shrink-0 hover:bg-[#E5C158] transition-colors disabled:cursor-wait disabled:opacity-60"
                         >
                             {status.kind === "sending" ? "Joining..." : "Subscribe"}
                         </button>
                     </form>
 
-                    <p id="newsletter-status" role="status" aria-live="polite" className={`text-xs mt-4 font-light ${status.kind === "failed" ? "text-[#F3C6C6]" : status.kind === "sent" ? "text-[#D4AF37]" : "text-white/60"}`}>
+                    <p id="newsletter-status" role="status" aria-live="polite" className={`text-xs mt-4 font-light ${status.kind === "failed" ? "mx-auto max-w-md rounded-[2px] border border-[#F3C6C6]/40 px-4 py-3 text-[#F3C6C6]" : status.kind === "sent" ? "mx-auto max-w-md rounded-[2px] border border-[#D4AF37]/50 px-4 py-3 text-[#D4AF37]" : "text-white/60"}`}>
                         {status.kind === "sent" && "Almost there. Please open the email we've sent you to confirm your subscription."}
                         {status.kind === "failed" && status.error}
                         {(status.kind === "idle" || status.kind === "sending") && (

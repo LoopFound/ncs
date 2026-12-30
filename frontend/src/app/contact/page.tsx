@@ -41,9 +41,13 @@ export default function ContactPage() {
                                     <a href="tel:+919876543210">+91 98765 43210</a>
                                 </p>
                                 <p className="text-[var(--charcoal-light)] hover:text-[var(--gold)] transition-colors">
-                                    <a href="mailto:hello@ncsanthanam.in">hello@ncsanthanam.in</a>
+                                    General enquiries: <a href="mailto:hello@ncsanthanam.in">hello@ncsanthanam.in</a>
                                 </p>
                             </div>
+
+                            <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-full border border-[var(--navy)] px-6 text-xs uppercase tracking-widest text-[var(--navy)]">
+                                WhatsApp Concierge &amp; Video Shopping
+                            </a>
 
                             <div>
                                 <h2 className="font-medium text-[var(--charcoal)] mb-2 uppercase tracking-wider text-sm">Hours</h2>
@@ -54,7 +58,7 @@ export default function ContactPage() {
                             </div>
                         </div>
 
-                        <div className="aspect-video bg-[var(--greige)] relative overflow-hidden border border-[var(--border)]">
+                        <div className="aspect-video bg-[var(--greige)] relative overflow-hidden rounded border border-[var(--border-warm)]">
                             <iframe
                                 title="Map showing the NCS Santhanam showroom in Kancheepuram"
                                 src={`https://www.google.com/maps?q=${SHOWROOM_MAP_QUERY}&output=embed`}

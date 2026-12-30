@@ -10,21 +10,21 @@ const collections = [
         title: "Wedding Silks",
         subtitle: "Bridal Collection",
         href: "/shop?category=wedding",
-        image: "/images/collections/wedding.png",
+        image: "/images/collections/wedding.webp",
     },
     {
         id: 2,
         title: "Kanchipuram Classics",
         subtitle: "Heritage Weaves",
         href: "/shop?category=kanchipuram",
-        image: "/images/collections/kanchipuram.png",
+        image: "/images/collections/kanchipuram.webp",
     },
     {
         id: 3,
         title: "Soft Silks",
         subtitle: "Everyday Elegance",
         href: "/shop?category=soft-silk",
-        image: "/images/collections/soft-silk.png",
+        image: "/images/collections/soft-silk.webp",
     },
 ];
 
@@ -51,7 +51,7 @@ const itemVariants = {
 
 export default function CollectionsSection() {
     return (
-        <section className="py-24 lg:py-32 textile-temple">
+        <section className="py-16 lg:py-28 textile-temple motif-soft">
             <div className="container mx-auto px-6 lg:px-12">
                 {/* Section Header */}
                 <motion.div
@@ -80,7 +80,7 @@ export default function CollectionsSection() {
                 >
                     {collections.map((collection) => (
                         <motion.div key={collection.id} variants={itemVariants}>
-                            <Link href={collection.href} className="group block">
+                            <Link href={collection.href} className="group block transition-transform duration-500 hover:-translate-y-1 motion-reduce:transform-none">
                                 <div className="relative aspect-[3/4] overflow-hidden bg-[var(--white)] border border-[var(--grey-light)]">
                                     {/* Collection Image */}
                                     <Image
@@ -88,7 +88,7 @@ export default function CollectionsSection() {
                                         alt={collection.title}
                                         fill
                                         sizes="(min-width: 768px) 33vw, 100vw"
-                                        className="object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
+                                        className="object-cover group-hover:scale-[1.04] transition-transform duration-[480ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                                     />
 
                                     {/* Texture Overlay (Reveal on Hover) */}
@@ -103,7 +103,7 @@ export default function CollectionsSection() {
 
                                     {/* Content (Slide Up) */}
                                     <div className="absolute inset-0 flex flex-col justify-end p-8 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                                        <span className="text-[10px] tracking-[0.3em] uppercase text-[var(--gold)] mb-2 group-hover:text-white transition-colors duration-300">
+                                        <span className="text-[11.5px] tracking-[0.3em] uppercase text-[var(--gold)] mb-2 group-hover:text-white transition-colors duration-300">
                                             {collection.subtitle}
                                         </span>
                                         <h3 className="font-serif text-2xl lg:text-3xl text-white group-hover:text-[var(--gold)] transition-colors duration-300">
@@ -113,7 +113,7 @@ export default function CollectionsSection() {
                                         {/* Arrow & Button */}
                                         <div className="mt-6 overflow-hidden">
                                             <div className="flex items-center gap-3 text-sm tracking-wider uppercase text-white/90">
-                                                <span className="opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 delay-75">
+                                                <span className="opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-500 delay-75">
                                                     Explore Collection
                                                 </span>
                                                 <svg

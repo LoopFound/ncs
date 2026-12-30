@@ -63,6 +63,7 @@ export default function LoginPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
   const [otpPhone, setOtpPhone] = useState<string | null>(null);
@@ -193,7 +194,7 @@ export default function LoginPage() {
       <section className="relative z-10 mx-auto flex w-full max-w-4xl flex-col overflow-hidden border border-[var(--border)] bg-white shadow-2xl md:min-h-[38rem] md:flex-row">
         <div className="relative min-h-64 overflow-hidden bg-[var(--navy)] md:min-h-full md:w-1/2">
           <Image
-            src="/images/looks/look-crimson.png"
+            src="/images/looks/look-crimson.webp"
             alt=""
             fill
             priority
@@ -255,7 +256,10 @@ export default function LoginPage() {
                     <label htmlFor="login-password" className={labelClass}>Password</label>
                     <button type="button" onClick={() => setMode("forgot")} className={textButtonClass}>Forgot?</button>
                   </div>
-                  <input id="login-password" name="password" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
+                  <input id="login-password" name="password" type={showPassword ? "text" : "password"} required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
+                  <button type="button" onClick={() => setShowPassword(!showPassword)} aria-pressed={showPassword} className="min-h-11 text-xs uppercase tracking-widest text-[var(--navy)] underline underline-offset-4">
+                    {showPassword ? "Hide password" : "Show password"}
+                  </button>
                 </div>
                 <button type="submit" disabled={pending} className={primaryClass}>{pending ? "Signing In..." : "Sign In"}</button>
               </form>

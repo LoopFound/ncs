@@ -4,6 +4,7 @@ import { useCart } from "@/context/CartContext";
 import { MAX_LINE_QUANTITY } from "@/lib/checkout";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import RelatedProducts from "@/components/shop/RelatedProducts";
 
 export default function CartPage() {
     const { cartItems, removeFromCart, updateQuantity, cartTotal } = useCart();
@@ -41,7 +42,7 @@ export default function CartPage() {
                                                     <p className="text-[10px] uppercase tracking-widest text-[var(--gold-text)] mb-1">{item.category}</p>
                                                     <h3 className="font-serif text-xl text-[var(--navy)]">{item.name}</h3>
                                                 </div>
-                                                <p className="font-medium">₹{(item.price * item.quantity).toLocaleString('en-IN')}</p>
+                                                <p className="font-medium tabular-nums">₹{(item.price * item.quantity).toLocaleString('en-IN')}</p>
                                             </div>
                                             <p className="text-xs text-[var(--text-muted)] mt-1">Product ID: {item.id}</p>
                                         </div>
@@ -109,6 +110,9 @@ export default function CartPage() {
                                 >
                                     Proceed to Checkout
                                 </Link>
+                                <Link href="/shop" className="mt-3 flex min-h-11 items-center justify-center text-xs uppercase tracking-widest text-[var(--navy)] underline underline-offset-4">
+                                    Continue Shopping
+                                </Link>
 
                                 <div className="mt-8 space-y-4">
                                     <div className="flex items-center gap-3 text-[10px] text-[var(--text-muted)]">
@@ -148,6 +152,7 @@ export default function CartPage() {
                         </Link>
                     </div>
                 )}
+                {cartItems.length === 0 && <RelatedProducts title="Featured Pieces" />}
             </div>
         </div>
     );

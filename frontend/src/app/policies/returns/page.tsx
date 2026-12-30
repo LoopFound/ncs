@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
+  alternates: { canonical: "/policies/returns" },
   title: "Returns & Exchange Policy",
   description: "Read our transparent 7-day returns, exchange, and cancellation policy for pure Kanchipuram silk sarees.",
 };
@@ -31,11 +32,11 @@ export default function ReturnsPolicyPage() {
         </div>
 
         <div className="prose prose-navy max-w-none space-y-10 text-[var(--text-body)]">
-          <section className="bg-white p-8 rounded-xl border border-[var(--border)] shadow-xs">
+          <section className="bg-white p-8 rounded border border-[var(--border-warm)] shadow-xs">
             <h2 className="font-serif text-2xl text-[var(--navy)] mb-4">
               1. 7-Day Hassle-Free Exchange Window
             </h2>
-            <p className="text-sm leading-relaxed mb-4 text-[var(--text-body)]">
+            <p className="text-base leading-[1.7] mb-4 text-[var(--text-body)]">
               We offer a straightforward <strong>7-day exchange policy</strong> from the date of package delivery. If you wish to exchange your saree for another color, weave, or design, we will happily facilitate the process.
             </p>
             <div className="p-4 bg-amber-50/70 border border-amber-200/60 rounded text-xs text-amber-900 leading-relaxed">
@@ -43,7 +44,7 @@ export default function ReturnsPolicyPage() {
             </div>
           </section>
 
-          <section className="bg-white p-8 rounded-xl border border-[var(--border)] shadow-xs">
+          <section className="bg-white p-8 rounded border border-[var(--border-warm)] shadow-xs">
             <h2 className="font-serif text-2xl text-[var(--navy)] mb-4">
               2. Non-Returnable & Non-Exchangeable Items
             </h2>
@@ -53,23 +54,23 @@ export default function ReturnsPolicyPage() {
             </ul>
           </section>
 
-          <section className="bg-white p-8 rounded-xl border border-[var(--border)] shadow-xs">
+          <section className="bg-white p-8 rounded border border-[var(--border-warm)] shadow-xs">
             <h2 className="font-serif text-2xl text-[var(--navy)] mb-4">
               3. Handloom Nuances vs. Manufacturing Defects
             </h2>
-            <p className="text-sm leading-relaxed text-[var(--text-body)]">
+            <p className="text-base leading-[1.7] text-[var(--text-body)]">
               Authentic Kanchipuram sarees are handwoven by human master weavers on wooden pit looms. Minor inconsistencies in thread tension, slubs, slight dye variations, or weft spacing are hallmark traits of authentic handloom artistry and are not considered manufacturing defects.
             </p>
           </section>
 
-          <section className="bg-white p-8 rounded-xl border border-[var(--border)] shadow-xs">
+          <section className="bg-white p-8 rounded border border-[var(--border-warm)] shadow-xs">
             <h2 className="font-serif text-2xl text-[var(--navy)] mb-4">
               4. How to Initiate an Exchange or Return
             </h2>
-            <p className="text-sm leading-relaxed mb-4 text-[var(--text-body)]">
+            <p className="text-base leading-[1.7] mb-4 text-[var(--text-body)]">
               Please email us at <a href="mailto:concierge@ncsanthanam.in" className="text-[var(--gold-text)] font-semibold underline">concierge@ncsanthanam.in</a> or message our WhatsApp team at <a href="https://wa.me/919876543210" className="text-[var(--gold-text)] font-semibold underline">+91 98765 43210</a> with your Order ID and reason for return. Our team will arrange a reverse pickup from your address.
             </p>
-            <p className="text-sm leading-relaxed text-[var(--text-body)]">
+            <p className="text-base leading-[1.7] text-[var(--text-body)]">
               Refunds (where applicable) are processed back to the original payment method within 5–7 business days after inspection at our Kanchipuram atelier.
             </p>
           </section>

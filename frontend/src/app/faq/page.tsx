@@ -3,60 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-
-const faqs = [
-  {
-    category: "Authenticity & Silk Mark",
-    questions: [
-      {
-        q: "How do I know the saree is authentic pure silk?",
-        a: "Every pure silk saree from NCS Santhanam comes with an authentic Silk Mark tag certified by the Central Silk Board, Ministry of Textiles, Government of India. You can verify the unique hologram and QR code on the Silk Mark website.",
-      },
-      {
-        q: "What is the difference between Pure Zari and Tested Zari?",
-        a: "Pure Zari is spun from authentic silver thread plated with 24-karat gold, creating a regal heirloom weight and eternal lustre. Tested Zari utilizes copper electroplated with gold/silver tone, offering beautiful traditional brilliance at a more accessible investment level.",
-      },
-      {
-        q: "What is a Korvai weave?",
-        a: "Korvai is the ancient hallmark technique of Kanchipuram where the contrasting border and pallu are woven separately and interlocking-jointed into the body by two weavers working in synchronization on opposite sides of the pit loom.",
-      },
-    ],
-  },
-  {
-    category: "Care & Preservation",
-    questions: [
-      {
-        q: "How should I store my pure Kanchipuram silk saree?",
-        a: "Always store your silk saree wrapped in breathable pure white cotton or muslin fabric. Never store them in sealed plastic bags or polythene covers, as silk is a natural protein fibre that needs to breathe. Air your sarees in mild indirect shade once every 3 to 4 months, and gently change the fold lines to protect the zari weave.",
-      },
-      {
-        q: "Can I wash my silk saree at home?",
-        a: "We strictly recommend professional dry cleaning for all handloom silk sarees, especially those featuring pure zari, contrast borders, or heavy bridal brocades.",
-      },
-      {
-        q: "How do I iron a pure silk saree?",
-        a: "Always iron on the reverse side of the saree using a low silk setting, preferably placing a soft, clean cotton handkerchief or press-cloth between the iron and the saree.",
-      },
-    ],
-  },
-  {
-    category: "Orders & Showroom Services",
-    questions: [
-      {
-        q: "Do you offer Fall, Pico, and Blouse Stitching services?",
-        a: "Yes! Complimentary fall and edge-pico can be requested during checkout. If you need bespoke bridal blouse stitching or custom tassels (kuchu), you can coordinate directly with our master tailors via WhatsApp concierge.",
-      },
-      {
-        q: "Can I schedule a live video shopping consultation?",
-        a: "Yes. Our boutique offers personalized 1-on-1 WhatsApp video shopping appointments with our senior silk drapers. You can examine colors in natural daylight, inspect pallu details, and compare weaves.",
-      },
-      {
-        q: "Can I visit your physical showroom in Kanchipuram?",
-        a: "We welcome you warmly to our flagship showroom located at 59, Viladadikoil Street, Kancheepuram, Tamil Nadu (Open Monday to Saturday from 10:00 AM to 8:00 PM, Sunday 10:00 AM to 2:00 PM).",
-      },
-    ],
-  },
-];
+import { faqs } from "@/data/faqs";
 
 export default function FAQPage() {
   const [openItems, setOpenItems] = useState<{ [key: string]: boolean }>({
@@ -93,10 +40,16 @@ export default function FAQPage() {
           </p>
         </div>
 
+        <nav aria-label="FAQ topics" className="mb-10 flex flex-wrap justify-center gap-2">
+          {faqs.map((group, i) => (
+            <a key={group.category} href={`#faq-${i}`} className="flex min-h-11 items-center rounded-full border border-[var(--border-warm)] bg-white px-4 text-xs text-[var(--navy)]">{group.category}</a>
+          ))}
+        </nav>
+
         {/* FAQ Groups */}
         <div className="space-y-12">
           {faqs.map((group, groupIdx) => (
-            <div key={group.category} className="space-y-4">
+            <div key={group.category} id={`faq-${groupIdx}`} className="scroll-mt-36 space-y-4">
               <h2 className="font-serif text-2xl text-[var(--navy)] border-b border-[var(--gold)]/30 pb-2">
                 {group.category}
               </h2>
@@ -109,29 +62,31 @@ export default function FAQPage() {
                   return (
                     <div
                       key={faq.q}
-                      className="bg-white rounded-xl border border-[var(--border)] overflow-hidden transition-shadow shadow-xs hover:shadow-sm"
+                      className="bg-[var(--ivory)] rounded border border-[var(--border-warm)] overflow-hidden transition-shadow shadow-xs hover:shadow-sm"
                     >
                       <button
                         onClick={() => toggleItem(itemKey)}
                         aria-expanded={isOpen}
+                        aria-controls={`faq-answer-${itemKey}`}
                         className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-medium text-[var(--navy)] text-base"
                       >
-                        <span className="font-serif text-lg">{faq.q}</span>
-                        <span className={`w-6 h-6 rounded-full bg-[var(--cream)] flex items-center justify-center text-xs transition-transform duration-200 shrink-0 ${isOpen ? "rotate-180" : ""}`}>
-                          ↓
+                        <span className="font-serif text-xl">{faq.q}</span>
+                        <span aria-hidden="true" className={`w-6 h-6 rounded-full bg-[var(--cream)] flex items-center justify-center text-base text-[var(--gold-text)] transition-transform duration-300 shrink-0 ${isOpen ? "rotate-180" : ""}`}>
+                          {isOpen ? "−" : "+"}
                         </span>
                       </button>
 
                       <AnimatePresence>
                         {isOpen && (
                           <motion.div
+                            id={`faq-answer-${itemKey}`}
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
                             transition={{ duration: 0.25 }}
                             className="px-6 pb-6 text-sm text-[var(--text-body)]/85 leading-relaxed border-t border-[var(--cream)]"
                           >
-                            <p className="pt-4">{faq.a}</p>
+                            <p className="pt-4 max-w-[75ch] text-base">{faq.a}</p>
                           </motion.div>
                         )}
                       </AnimatePresence>

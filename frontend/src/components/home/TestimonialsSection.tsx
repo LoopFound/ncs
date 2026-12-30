@@ -49,7 +49,7 @@ const itemVariants = {
 
 export default function TestimonialsSection() {
     return (
-        <section className="py-24 lg:py-32 textile-lotus">
+        <section className="py-16 lg:py-28 textile-lotus motif-soft">
             <div className="container mx-auto px-6 lg:px-12">
                 {/* Section Header */}
                 <motion.div
@@ -80,10 +80,10 @@ export default function TestimonialsSection() {
                         <motion.div
                             key={testimonial.id}
                             variants={itemVariants}
-                            className="bg-[var(--white)] p-8 lg:p-10 relative border border-[var(--grey-light)] shadow-sm hover:shadow-lg transition-shadow duration-300"
+                            className="bg-[var(--white)] p-8 relative rounded border border-[var(--border-warm)] shadow-sm hover:shadow-lg transition-shadow duration-300"
                         >
                             {/* Quote mark */}
-                            <div className="absolute top-6 right-6 font-serif text-6xl text-[var(--gold)]/20 leading-none">
+                            <div aria-hidden="true" className="absolute top-6 right-6 font-serif text-6xl text-[var(--gold)]/60 leading-none">
                                 &ldquo;
                             </div>
 
@@ -103,13 +103,13 @@ export default function TestimonialsSection() {
                             </div>
 
                             {/* Text */}
-                            <p className="text-[var(--text-body)] leading-relaxed mb-6 relative z-10 italic">
-                                &ldquo;{testimonial.text}&rdquo;
+                            <p className="font-serif text-[1.1875rem] text-[var(--text-body)] leading-relaxed mb-6 relative z-10 italic">
+                                {testimonial.text}&rdquo;
                             </p>
 
                             {/* Author */}
                             <div className="pt-6 border-t border-[var(--grey-light)]">
-                                <h3 className="font-serif text-lg text-[var(--navy)]">
+                                <h3 className="font-serif text-lg text-[var(--navy)] [font-variant:small-caps]">
                                     {testimonial.name}
                                 </h3>
                                 <p className="text-xs tracking-wider uppercase text-[var(--text-muted)] mt-1">

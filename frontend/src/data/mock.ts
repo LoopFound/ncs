@@ -1,5 +1,7 @@
 // Static storefront snapshot of backend/prisma/seed-data.ts.
 // Keep stable p1-p16 IDs because public frontend routes use them.
+// Needs real photos from the business: several products share one image, and p14 (dupatta), p15 (dhoti)
+// and p16 (fabric) show sarees. p1's gallery also includes a different saree. See p3, p5, p7-p9, p12-p16.
 export const products = [
     {
         id: "p1",
@@ -16,7 +18,7 @@ export const products = [
             "Occasion: Wedding & Bridal",
             "Care: Dry Clean Only"
         ],
-        images: ["/images/collections/Gemini_Generated_Image_a504fwa504fwa504.png", "/images/products/p1.png", "/images/looks/look-blue.png"],
+        images: ["/images/collections/Gemini_Generated_Image_a504fwa504fwa504.webp", "/images/products/p1.webp", "/images/looks/look-blue.webp"],
         tags: ["Bridal", "Heavy Work", "Traditional", "Exclusives", "New"]
     },
     {
@@ -33,7 +35,7 @@ export const products = [
             "Occasion: Festivals",
             "Care: Dry Clean Only"
         ],
-        images: ["/images/collections/Gemini_Generated_Image_bhmtv9bhmtv9bhmt.png", "/images/products/p2.png", "/images/collections/kanchipuram.png"],
+        images: ["/images/collections/Gemini_Generated_Image_bhmtv9bhmtv9bhmt.webp", "/images/products/p2.webp", "/images/collections/kanchipuram.webp"],
         tags: ["Festive", "Classic", "Bestseller", "Traditional", "New"]
     },
     {
@@ -50,7 +52,7 @@ export const products = [
             "Occasion: Party Wear",
             "Care: Dry Clean Only"
         ],
-        images: ["/images/collections/Gemini_Generated_Image_vdqny5vdqny5vdqn.png", "/images/collections/soft-silk.png", "/images/looks/look-pink.jpg"],
+        images: ["/images/collections/Gemini_Generated_Image_vdqny5vdqny5vdqn.webp", "/images/collections/soft-silk.webp", "/images/looks/look-pink.webp"],
         tags: ["Modern", "Lightweight", "Pastel", "Soft Silk", "New"]
     },
     {
@@ -67,7 +69,7 @@ export const products = [
             "Occasion: Grand Weddings",
             "Care: Dry Clean Only"
         ],
-        images: ["/images/collections/Gemini_Generated_Image_vkgvmnvkgvmnvkgv.png", "/images/collections/wedding.png", "/images/looks/look-crimson.png"],
+        images: ["/images/collections/Gemini_Generated_Image_vkgvmnvkgvmnvkgv.webp", "/images/collections/wedding.webp", "/images/looks/look-crimson.webp"],
         tags: ["Grand", "Temple Border", "Exclusive", "Exclusives", "Traditional"]
     },
     {
@@ -84,7 +86,7 @@ export const products = [
             "Occasion: Traditional Events",
             "Care: Dry Clean Only"
         ],
-        images: ["/images/looks/look-green.jpg", "/images/collections/kanchipuram.png"],
+        images: ["/images/looks/look-green.webp", "/images/collections/kanchipuram.webp"],
         tags: ["Vintage", "Handloom", "Elegant", "Traditional"]
     },
     {
@@ -101,7 +103,7 @@ export const products = [
             "Occasion: Muhurtham",
             "Care: Dry Clean Only"
         ],
-        images: ["/images/hero/hero-model.png", "/images/looks/look-crimson.png"],
+        images: ["/images/hero/hero-model.webp", "/images/looks/look-crimson.webp"],
         tags: ["Bridal Red", "Premium", "Heavy", "New", "Exclusives"]
     },
     // Traditional Kanchipuram
@@ -119,7 +121,7 @@ export const products = [
             "Occasion: Seemandham, Temple Festivals",
             "Care: Dry Clean Only"
         ],
-        images: ["/images/looks/look-ivory.jpg", "/images/products/p1.png"],
+        images: ["/images/looks/look-ivory.webp", "/images/products/p1.webp"],
         tags: ["Traditional", "Kanchipuram", "Korvai", "Bestseller"]
     },
     // Borderless Kanjivaram
@@ -137,7 +139,7 @@ export const products = [
             "Occasion: Receptions, Sangeet",
             "Care: Dry Clean Only"
         ],
-        images: ["/images/looks/look-pink.jpg", "/images/collections/soft-silk.png"],
+        images: ["/images/looks/look-pink.webp", "/images/collections/soft-silk.webp"],
         tags: ["Borderless", "Kanchipuram", "Modern", "New"]
     },
     // Fancy Kanjivarams
@@ -155,7 +157,7 @@ export const products = [
             "Occasion: Cocktail, Festive Gatherings",
             "Care: Dry Clean Only"
         ],
-        images: ["/images/looks/look-blue.png", "/images/collections/soft-silk.png"],
+        images: ["/images/looks/look-blue.webp", "/images/collections/soft-silk.webp"],
         tags: ["Fancy Kanjivarams", "Kanchipuram", "Fancy", "New"]
     },
     // Exclusives
@@ -173,7 +175,7 @@ export const products = [
             "Occasion: Royal Weddings, Heirlooms",
             "Care: Dry Clean Only"
         ],
-        images: ["/images/collections/kanchipuram.png", "/images/products/p1.png"],
+        images: ["/images/collections/kanchipuram.webp", "/images/products/p1.webp"],
         tags: ["Exclusives", "Kanchipuram", "Collector", "Bridal"]
     },
     // Gift Sarees
@@ -191,7 +193,7 @@ export const products = [
             "Occasion: Gifting, Varalakshmi Pooja",
             "Care: Dry Clean Only"
         ],
-        images: ["/images/collections/soft-silk.png", "/images/looks/look-pink.jpg"],
+        images: ["/images/collections/soft-silk.webp", "/images/looks/look-pink.webp"],
         tags: ["Gift Sarees", "Gifts", "Gift", "Festive", "Bestseller"]
     },
     {
@@ -208,7 +210,7 @@ export const products = [
             "Occasion: Weddings, Anniversaries",
             "Care: Dry Clean Only"
         ],
-        images: ["/images/looks/look-green.jpg", "/images/collections/wedding.png"],
+        images: ["/images/looks/look-green.webp", "/images/collections/wedding.webp"],
         tags: ["Gift Sarees", "Gifts", "Gift", "New"]
     },
     // Pavadas (Traditional Pattu Pavada for Girls)
@@ -226,7 +228,7 @@ export const products = [
             "Occasion: Upanayanam, Temple Festivals, Diwalis",
             "Care: Dry Clean Only"
         ],
-        images: ["/images/looks/look-pink.jpg", "/images/collections/wedding.png"],
+        images: ["/images/looks/look-pink.webp", "/images/collections/wedding.webp"],
         tags: ["Pavadas", "Kids", "Festive", "Traditional"]
     },
     // Dupattas
@@ -244,7 +246,7 @@ export const products = [
             "Occasion: Festive Wear, Receptions",
             "Care: Dry Clean Only"
         ],
-        images: ["/images/looks/look-ivory.jpg", "/images/collections/soft-silk.png"],
+        images: ["/images/looks/look-ivory.webp", "/images/collections/soft-silk.webp"],
         tags: ["Dupattas", "Dupatta", "Stole", "New"]
     },
     // Men's Corner (Dhotis & Angavastrams)
@@ -262,7 +264,7 @@ export const products = [
             "Occasion: Groom's Muhurtham, Poojas, Festive",
             "Care: Dry Clean Only"
         ],
-        images: ["/images/looks/look-ivory.jpg", "/images/products/p1.png"],
+        images: ["/images/looks/look-ivory.webp", "/images/products/p1.webp"],
         tags: ["Men's Corner", "Mens", "Dhoti", "Veshti", "Traditional", "New"]
     },
     // Materials (Unstitched Silk Fabric)
@@ -280,7 +282,7 @@ export const products = [
             "Zari: Metallic Gold Threaded",
             "Care: Dry Clean Only"
         ],
-        images: ["/images/looks/look-green.jpg", "/images/collections/kanchipuram.png"],
+        images: ["/images/looks/look-green.webp", "/images/collections/kanchipuram.webp"],
         tags: ["Materials", "Fabric", "Blouse Material", "Yardage"]
     }
 ];
@@ -290,28 +292,28 @@ export const collections = [
         id: "c1",
         title: "Wedding Silks",
         slug: "wedding",
-        image: "/images/collections/wedding.png",
+        image: "/images/collections/wedding.webp",
         description: "Handwoven masterpieces for the bride and her entourage."
     },
     {
         id: "c2",
         title: "Kanchipuram Classics",
         slug: "kanchipuram",
-        image: "/images/collections/kanchipuram.png",
+        image: "/images/collections/kanchipuram.webp",
         description: "The authentic weave of Kanchipuram, preserved in its purest form."
     },
     {
         id: "c3",
         title: "Soft Silks",
         slug: "soft-silk",
-        image: "/images/collections/soft-silk.png",
+        image: "/images/collections/soft-silk.webp",
         description: "Contemporary lightweight silks for effortless elegance."
     },
     {
         id: "c4",
         title: "Gift Collections",
         slug: "gifts",
-        image: "/images/collections/wedding.png",
+        image: "/images/collections/wedding.webp",
         description: "Thoughtful tokens of tradition for your loved ones."
     }
 ];

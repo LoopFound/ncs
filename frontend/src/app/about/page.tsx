@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 export default function AboutPage() {
     return (
@@ -35,7 +36,7 @@ export default function AboutPage() {
                     className="aspect-[16/9] relative overflow-hidden"
                 >
                     <img
-                        src="/images/collections/kanchipuram.png"
+                        src="/images/collections/kanchipuram.webp"
                         alt="Traditional Weaving"
                         className="w-full h-full object-cover object-center"
                     />
@@ -47,18 +48,21 @@ export default function AboutPage() {
             <section className="container mx-auto px-6 lg:px-12 mb-24 lg:mb-32">
                 <div className="grid md:grid-cols-3 gap-12 lg:gap-16">
                     <div className="text-center">
+                        <span aria-hidden="true" className="block font-serif text-lg text-[var(--gold-text)] mb-2">I</span>
                         <h3 className="font-serif text-3xl text-[var(--charcoal)] mb-4">Purity</h3>
                         <p className="text-[var(--charcoal-light)] leading-relaxed">
                             We use only the finest mulberry silk and pure zari, certified for authenticity. Our commitment to quality is unwavering.
                         </p>
                     </div>
                     <div className="text-center">
+                        <span aria-hidden="true" className="block font-serif text-lg text-[var(--gold-text)] mb-2">II</span>
                         <h3 className="font-serif text-3xl text-[var(--charcoal)] mb-4">Craftsmanship</h3>
                         <p className="text-[var(--charcoal-light)] leading-relaxed">
                             Each saree is a labor of love, handwoven by master artisans who have inherited the skill from their forefathers.
                         </p>
                     </div>
                     <div className="text-center">
+                        <span aria-hidden="true" className="block font-serif text-lg text-[var(--gold-text)] mb-2">III</span>
                         <h3 className="font-serif text-3xl text-[var(--charcoal)] mb-4">Tradition</h3>
                         <p className="text-[var(--charcoal-light)] leading-relaxed">
                             While we embrace contemporary designs, our heart beats for the classic motifs and techniques that define Kanchipuram.
@@ -70,7 +74,7 @@ export default function AboutPage() {
             {/* Timeline Section */}
             <section className="bg-[var(--greige)] py-24 lg:py-32">
                 <div className="container mx-auto px-6 lg:px-12">
-                    <div className="max-w-3xl mx-auto">
+                    <div className="grid lg:grid-cols-2 gap-16 items-center">
                         <div className="border-l border-[var(--gold)] pl-8 lg:pl-12 space-y-16">
                             <div className="relative">
                                 <span className="absolute -left-[41px] lg:-left-[57px] top-2 w-4 h-4 rounded-full bg-[var(--gold)] border-4 border-[var(--greige)]" />
@@ -91,7 +95,18 @@ export default function AboutPage() {
                                 <p className="text-[var(--charcoal-light)]">Serving customers worldwide through our online boutique while maintaining our roots in tradition.</p>
                             </div>
                         </div>
+                        <blockquote className="font-serif text-3xl lg:text-4xl italic text-center text-[var(--navy)]">
+                            True luxury lies in the perfection of craft.
+                        </blockquote>
                     </div>
+                </div>
+            </section>
+
+            <section className="container mx-auto px-6 lg:px-12 pt-24 text-center">
+                <h2 className="font-serif text-4xl text-[var(--navy)] mb-8">Visit our showroom in Kanchipuram</h2>
+                <div className="flex flex-wrap justify-center gap-4">
+                    <Link href="/contact" className="inline-flex h-12 items-center rounded-[2px] bg-[var(--navy)] px-8 text-xs uppercase tracking-[0.16em] !text-white">Contact Us</Link>
+                    <Link href="/shop" className="inline-flex h-12 items-center rounded-[2px] border border-[var(--navy)] px-8 text-xs uppercase tracking-[0.16em] text-[var(--navy)]">Shop Sarees</Link>
                 </div>
             </section>
         </div>

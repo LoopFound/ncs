@@ -20,6 +20,9 @@
   --grey-light: #E5E5E5;
   --ivory: #FAF7F0;
   --greige: #E9E1D5;
+  --border-warm: #E3D9C6;
+  --ink-muted: #5B6070;
+  --logo-aubergine: #2E1257;
   --bronze: #8B6A2B;
   --charcoal: #20242E;
   --charcoal-light: #4B5563;
@@ -469,6 +472,20 @@ html {
   }
 }
 
+/* Calmer motifs behind text: a wash sits between the zari borders and the pattern. */
+.textile-butta.motif-soft,
+.textile-paisley.motif-soft,
+.textile-lotus.motif-soft,
+.textile-temple.motif-soft {
+  background-image: var(--textile-borders, none), var(--textile-borders-end, none), linear-gradient(rgb(245 241 232 / 0.35), rgb(245 241 232 / 0.35)), var(--textile-motif);
+  background-position: left top, right top, left top, center top;
+  background-repeat: repeat-y, repeat-y, repeat, repeat;
+}
+
+.textile-night.motif-soft {
+  background-image: linear-gradient(rgb(9 23 62 / 0.35), rgb(9 23 62 / 0.35)), var(--motif-night);
+}
+
 /* === Selection === */
 ::selection {
   background: var(--gold);
@@ -537,3 +554,7 @@ html {
     transform: translateY(0) translateX(0);
   }
 }
+
+/* Hero entrance in CSS, so the text paints without waiting for JavaScript. */
+.hero-rise { animation: heroRise 0.48s ease-out both; }
+@keyframes heroRise { from { opacity: 0.01; transform: translateY(12px); } to { opacity: 1; transform: none; } }
