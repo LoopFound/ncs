@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Suspense } from "react";
 import ContactForm from "@/components/ContactForm";
+import { ClothUnroll } from "@/components/motion/Reveal";
 
 const SHOWROOM_MAP_QUERY = encodeURIComponent("59, Viladadikoil Street, Kancheepuram, Tamil Nadu 631501");
 
@@ -58,7 +59,7 @@ export default function ContactPage() {
                             </div>
                         </div>
 
-                        <div className="aspect-video bg-[var(--greige)] relative overflow-hidden rounded border border-[var(--border-warm)]">
+                        <ClothUnroll className="aspect-video bg-[var(--greige)] relative overflow-hidden rounded border border-[var(--border-warm)]">
                             <iframe
                                 title="Map showing the NCS Santhanam showroom in Kancheepuram"
                                 src={`https://www.google.com/maps?q=${SHOWROOM_MAP_QUERY}&output=embed`}
@@ -66,7 +67,7 @@ export default function ContactPage() {
                                 referrerPolicy="no-referrer-when-downgrade"
                                 className="absolute inset-0 h-full w-full border-0"
                             />
-                        </div>
+                        </ClothUnroll>
                         <a
                             href={`https://www.google.com/maps/search/?api=1&query=${SHOWROOM_MAP_QUERY}`}
                             target="_blank"

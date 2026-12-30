@@ -3,6 +3,12 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { useRef } from "react";
+import KorvaiRails from "@/components/motion/KorvaiRails";
+import RevealGroup from "@/components/motion/Reveal";
+import TextileLayer from "@/components/motion/TextileLayer";
+import TiltCard, { GoldTrace } from "@/components/motion/TiltCard";
+import { gsap, MOTION_OK, useGSAP } from "@/components/motion/motion";
 
 const products = [
     {
@@ -40,30 +46,22 @@ const products = [
     },
 ];
 
-const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-        opacity: 1,
-        transition: {
-            staggerChildren: 0.15,
-        },
-    },
-};
-
-const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-        opacity: 1,
-        y: 0,
-        transition: {
-            duration: 0.6,
-        },
-    },
-};
-
 export default function FeaturedProducts() {
+    const beam = useRef<HTMLDivElement>(null);
+
+    useGSAP(() => {
+        const mm = gsap.matchMedia();
+        mm.add(MOTION_OK, () => {
+            gsap.fromTo(beam.current, { xPercent: -120 }, { xPercent: 120, ease: "none", scrollTrigger: { trigger: beam.current!.parentElement, start: "top 90%", end: "bottom 10%", scrub: 1.2 } });
+        });
+        return () => mm.revert();
+    });
+
     return (
-        <section className="py-16 lg:py-28 textile-butta motif-soft">
+        <section className="py-16 lg:py-28 textile-butta textile-live" data-motion-section>
+            <TextileLayer variant="butta" soft />
+            <KorvaiRails />
+            <div aria-hidden="true" className="butta-shimmer"><div ref={beam} className="zari-beam" /></div>
             <div className="container mx-auto px-6 lg:px-12">
                 {/* Section Header */}
                 <motion.div
@@ -101,15 +99,10 @@ export default function FeaturedProducts() {
                 </motion.div>
 
                 {/* Products Grid */}
-                <motion.div
-                    variants={containerVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-100px" }}
-                    className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"
-                >
+                <RevealGroup className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
                     {products.map((product) => (
-                        <motion.div key={product.id} variants={itemVariants}>
+                        <div key={product.id} data-reveal>
+                            <TiltCard max={4}>
                             <Link href={product.href} className="group block">
                                 {/* Image */}
                                 <div className="relative aspect-[3/4] overflow-hidden bg-[var(--white)] mb-4 border border-[var(--grey-light)]">
@@ -121,6 +114,8 @@ export default function FeaturedProducts() {
                                         sizes="(min-width: 1024px) 25vw, 50vw"
                                         className="object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
                                     />
+
+                                    <GoldTrace />
 
                                     {/* Overlay gradient for hover effect */}
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
@@ -153,9 +148,10 @@ export default function FeaturedProducts() {
                                     </div>
                                 </div>
                             </Link>
-                        </motion.div>
+                            </TiltCard>
+                        </div>
                     ))}
-                </motion.div>
+                </RevealGroup>
 
                 {/* Mobile View All */}
                 <motion.div

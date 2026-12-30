@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 /* ================================
    NCS Santhanam - Luxury Design System
@@ -556,5 +557,117 @@ html {
 }
 
 /* Hero entrance in CSS, so the text paints without waiting for JavaScript. */
-.hero-rise { animation: heroRise 0.48s ease-out both; }
+.hero-rise { animation: heroRise 0.9s var(--ease-silk) both; animation-delay: calc(var(--rise-delay, 0s) + var(--curtain, 0s)); }
 @keyframes heroRise { from { opacity: 0.01; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* === Weaving on scroll ===
+   Components in src/components/motion drive these. Every rule rests in its finished state,
+   so the page is complete without JavaScript or with reduced motion. */
+:root {
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --zari-highlight: #FFF0B8;
+}
+
+/* The pattern moves from the background into a live SVG layer (TextileLayer) and KorvaiRails. */
+.textile-live {
+  position: relative;
+  isolation: isolate;
+  background-image: none !important;
+}
+
+.korvai-rails { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.korvai-rail { position: absolute; overflow: hidden; top: 0; bottom: 0; width: 14px; opacity: 0.35; background-size: 14px auto; background-repeat: repeat-y; }
+.korvai-rail-left { left: 0; background-image: var(--zari-border-left); }
+.korvai-rail-right { right: 0; background-image: var(--zari-border-right); }
+
+@media (min-width: 1280px) {
+  .korvai-rail { width: 40px; opacity: 1; background-size: auto; }
+}
+
+/* Crimson dots pulse softly; the glint is a gold light travelling down the rail as the page scrolls. */
+.korvai-dots { position: absolute; inset: 0; background-size: inherit; background-repeat: repeat-y; }
+.korvai-rail-left .korvai-dots { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='64'%3E%3Ccircle cx='36' cy='32' r='2.6' fill='%238B1E2D'/%3E%3C/svg%3E"); }
+.korvai-rail-right .korvai-dots { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='64'%3E%3Ccircle cx='4' cy='32' r='2.6' fill='%238B1E2D'/%3E%3C/svg%3E"); }
+.korvai-dots { opacity: 0; animation: dotPulse 4.5s ease-in-out infinite; }
+@keyframes dotPulse { 50% { opacity: 0.55; } }
+/* A small element that only ever moves, so it costs no repainting. */
+.korvai-glint { position: absolute; inset: 0 0 auto; height: 260px; transform: translateY(-260px); background: linear-gradient(to top, transparent, rgb(255 240 184 / 0.75) 35%, rgb(212 175 55 / 0.45) 58%, transparent); }
+
+/* Hero: headline lines rise out of a mask, the eyebrow rule and gold trace draw in. */
+.hero-line { display: block; overflow-y: clip; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.hero-line > span { display: block; animation: heroLine 0.9s var(--ease-silk) both; animation-delay: calc(var(--rise-delay, 0s) + var(--curtain, 0s)); }
+.hero-rule { transform-origin: left; animation: drawX 0.7s var(--ease-silk) both; animation-delay: var(--curtain, 0s); }
+@keyframes heroLine { from { transform: translateY(112%); } to { transform: none; } }
+@keyframes drawX { from { transform: scaleX(0); } to { transform: none; } }
+
+.hero-weave { position: absolute; inset: -10% 0; }
+.hero-trace {
+  position: absolute; inset: 0;
+  mask: url("/images/hero/paisley-trace.svg") left center / cover no-repeat;
+  background: rgb(212 175 55 / 0.14);
+  animation: weaveDown 1.2s var(--ease-silk) both;
+  animation-delay: var(--curtain, 0s);
+}
+/* On phones the band sits directly under the copy, so it stays quieter. */
+@media (max-width: 1023.98px) { .hero-trace { opacity: 0.4; } }
+@keyframes weaveDown { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+.zari-beam { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 36%, rgb(255 240 184 / 0.24) 48%, rgb(212 175 55 / 0.34) 50%, rgb(255 240 184 / 0.16) 54%, transparent 66%); transform: translateX(-120%); }
+.zari-beam-once { animation: zariSweep 4.2s linear 0.6s both; }
+@keyframes zariSweep { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
+
+/* Featured pieces: the butta diamonds themselves are the mask for a passing gold light. */
+.butta-shimmer .zari-beam { background: linear-gradient(115deg, transparent 30%, #D4AF37 50%, transparent 70%); }
+.butta-shimmer { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; mask-image: var(--motif-butta), var(--motif-butta); mask-position: center top; }
+
+/* Metallic glide across a button. */
+.zari-sheen { position: relative; overflow: hidden; }
+.zari-sheen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 36%, rgb(255 240 184 / 0.24) 48%, rgb(212 175 55 / 0.34) 50%, rgb(255 240 184 / 0.16) 54%, transparent 66%); transform: translateX(-110%); }
+
+/* A gold rim that brightens nearest the mouse (TiltCard sets --mx and --my). */
+.zari-rim { position: absolute; inset: 0; z-index: 10; padding: 1.5px; pointer-events: none; opacity: 0; transition: opacity 0.4s var(--ease-silk); background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), var(--zari-highlight), #D4AF37 45%, rgb(212 175 55 / 0.25) 100%); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.gold-trace rect { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.45s var(--ease-silk); }
+.group:focus-visible .zari-rim { opacity: 1; }
+.group:focus-visible .gold-trace rect { stroke-dashoffset: 0; }
+
+@media (hover: hover) {
+  .group:hover .zari-rim { opacity: 1; }
+  .group:hover .gold-trace rect { stroke-dashoffset: 0; }
+  .zari-sheen:hover::after { animation: zariSweep 1.6s var(--ease-silk); }
+}
+
+/* Contact form: a gold thread opens from the centre of the focused field. */
+.zari-field { position: relative; display: block; }
+.zari-field > * { display: block; }
+.zari-field::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: #D4AF37; transform: scaleX(0); transition: transform 0.38s var(--ease-silk); pointer-events: none; }
+.zari-field:focus-within::after { transform: none; }
+
+/* Night sections: brighter paisleys, seen only through a soft lamp around the mouse. */
+.temple-lamp {
+  --lamp: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #000, transparent);
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.6s var(--ease-silk);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23D4AF37' stroke-opacity='.38'%3E%3Cdefs%3E%3Cg id='p'%3E%3Cpath d='M0-16C10-16 15-6 12 4 9 13-1 17-8 12-13 8-12 1-6 0-1-1 1-4 0-16Z'/%3E%3Cpath d='M3-7C7-5 8 0 6 4 4 8-1 9-4 7'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23p' x='30' y='30'/%3E%3Cuse href='%23p' transform='translate(90 90) scale(-1 1)'/%3E%3C/svg%3E");
+  mask-image: var(--lamp);
+}
+
+/* The once-per-session intro (LoomCurtain). Threads 0.45s, lift 0.4s. */
+.loom-curtain { display: none; }
+html[data-loom="play"] { --curtain: 0.5s; }
+html[data-loom="play"] .loom-curtain { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; gap: 1.5rem; background: #071333; animation: loomLift 0.4s cubic-bezier(0.65, 0, 0.35, 1) 0.45s both; }
+.loom-thread { flex: 1; height: 1px; }
+.loom-thread path { stroke: #D4AF37; stroke-width: 1; stroke-dasharray: 1; vector-effect: none; animation: loomDraw 0.45s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.loom-mark { text-align: center; animation: loomFlash 0.45s ease-out both; }
+@keyframes loomDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes loomFlash { from { opacity: 0.5; } 85% { opacity: 1; text-shadow: 0 0 18px rgb(255 240 184 / 0.55); } to { opacity: 1; } }
+@keyframes loomLift { from { clip-path: inset(0); visibility: visible; } to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+@keyframes loomFade { from { opacity: 1; transform: none; visibility: visible; } to { opacity: 0; transform: translateY(-12px); visibility: hidden; } }
+
+@media (max-width: 767.98px) {
+  html[data-loom="play"] { --curtain: 0.3s; }
+  html[data-loom="play"] .loom-curtain { animation: loomFade 0.25s ease-in 0.3s both; }
+  .loom-thread path, .loom-mark { animation-duration: 0.3s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .korvai-dots, .korvai-glint, .loom-curtain, .zari-beam, .zari-sheen::after { display: none !important; }
+  .hero-rise, .hero-line > span, .hero-rule, .hero-trace { animation: none; }
+}

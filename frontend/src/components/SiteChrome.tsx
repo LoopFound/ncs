@@ -1,9 +1,14 @@
 "use client";
 
+import { MotionConfig } from "framer-motion";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import KorvaiRails from "@/components/motion/KorvaiRails";
+import SmoothScrollProvider from "@/components/motion/SmoothScrollProvider";
+import TextileLayer, { type TextileVariant } from "@/components/motion/TextileLayer";
+import WeftThread from "@/components/motion/WeftThread";
 
 const TEXTILE_BY_ROUTE: [string, string][] = [
   ["/wedding", "textile-lotus"],
@@ -39,10 +44,22 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
   }
 
   return (
-    <>
-      <Header />
-      <main className={`flex flex-1 flex-col ${textile}`}>{children}</main>
-      <Footer />
-    </>
+    <MotionConfig reducedMotion="user">
+      <SmoothScrollProvider>
+        <WeftThread />
+        <Header />
+        {/* The homepage sections each bring their own motif and borders. */}
+        <main className={`flex flex-1 flex-col ${textile} ${pathname === "/" ? "" : "textile-live"}`}>
+          {pathname !== "/" && (
+            <Fragment key={pathname}>
+              <TextileLayer variant={textile.replace("textile-", "") as TextileVariant} />
+              <KorvaiRails />
+            </Fragment>
+          )}
+          {children}
+        </main>
+        <Footer />
+      </SmoothScrollProvider>
+    </MotionConfig>
   );
 }

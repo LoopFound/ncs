@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import LoomTimeline, { ButtaNode } from "@/components/motion/LoomTimeline";
+import RevealGroup, { ClothUnroll } from "@/components/motion/Reveal";
 
 export default function AboutPage() {
     return (
@@ -28,73 +30,67 @@ export default function AboutPage() {
 
             {/* Image Section */}
             <section className="container mx-auto px-6 lg:px-12 mb-24 lg:mb-32">
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1 }}
-                    className="aspect-[16/9] relative overflow-hidden"
-                >
+                <ClothUnroll className="aspect-[16/9] relative overflow-hidden">
                     <img
                         src="/images/collections/kanchipuram.webp"
                         alt="Traditional Weaving"
                         className="w-full h-full object-cover object-center"
                     />
                     <div className="absolute inset-0 bg-black/10" />
-                </motion.div>
+                </ClothUnroll>
             </section>
 
             {/* Values Grid */}
             <section className="container mx-auto px-6 lg:px-12 mb-24 lg:mb-32">
-                <div className="grid md:grid-cols-3 gap-12 lg:gap-16">
-                    <div className="text-center">
+                <RevealGroup stagger={0.14} className="grid md:grid-cols-3 gap-12 lg:gap-16">
+                    <div data-reveal className="text-center">
                         <span aria-hidden="true" className="block font-serif text-lg text-[var(--gold-text)] mb-2">I</span>
                         <h3 className="font-serif text-3xl text-[var(--charcoal)] mb-4">Purity</h3>
                         <p className="text-[var(--charcoal-light)] leading-relaxed">
                             We use only the finest mulberry silk and pure zari, certified for authenticity. Our commitment to quality is unwavering.
                         </p>
                     </div>
-                    <div className="text-center">
+                    <div data-reveal className="text-center">
                         <span aria-hidden="true" className="block font-serif text-lg text-[var(--gold-text)] mb-2">II</span>
                         <h3 className="font-serif text-3xl text-[var(--charcoal)] mb-4">Craftsmanship</h3>
                         <p className="text-[var(--charcoal-light)] leading-relaxed">
                             Each saree is a labor of love, handwoven by master artisans who have inherited the skill from their forefathers.
                         </p>
                     </div>
-                    <div className="text-center">
+                    <div data-reveal className="text-center">
                         <span aria-hidden="true" className="block font-serif text-lg text-[var(--gold-text)] mb-2">III</span>
                         <h3 className="font-serif text-3xl text-[var(--charcoal)] mb-4">Tradition</h3>
                         <p className="text-[var(--charcoal-light)] leading-relaxed">
                             While we embrace contemporary designs, our heart beats for the classic motifs and techniques that define Kanchipuram.
                         </p>
                     </div>
-                </div>
+                </RevealGroup>
             </section>
 
             {/* Timeline Section */}
             <section className="bg-[var(--greige)] py-24 lg:py-32">
                 <div className="container mx-auto px-6 lg:px-12">
                     <div className="grid lg:grid-cols-2 gap-16 items-center">
-                        <div className="border-l border-[var(--gold)] pl-8 lg:pl-12 space-y-16">
-                            <div className="relative">
-                                <span className="absolute -left-[41px] lg:-left-[57px] top-2 w-4 h-4 rounded-full bg-[var(--gold)] border-4 border-[var(--greige)]" />
+                        <LoomTimeline className="border-l border-[var(--gold)]/30 pl-8 lg:pl-12 space-y-16">
+                            <div data-milestone className="relative">
+                                <ButtaNode className="absolute -left-[43px] lg:-left-[59px] top-0 h-6 w-6" />
                                 <span className="text-sm font-bold text-[var(--gold-text)] block mb-2">1975</span>
                                 <h3 className="font-serif text-2xl text-[var(--charcoal)] mb-4">The Beginning</h3>
                                 <p className="text-[var(--charcoal-light)]">Founded by N.C. Santhanam with a single loom and a vision to bring quality silk to the community.</p>
                             </div>
-                            <div className="relative">
-                                <span className="absolute -left-[41px] lg:-left-[57px] top-2 w-4 h-4 rounded-full bg-[var(--gold)] border-4 border-[var(--greige)]" />
+                            <div data-milestone className="relative">
+                                <ButtaNode className="absolute -left-[43px] lg:-left-[59px] top-0 h-6 w-6" />
                                 <span className="text-sm font-bold text-[var(--gold-text)] block mb-2">1995</span>
                                 <h3 className="font-serif text-2xl text-[var(--charcoal)] mb-4">Expanding Horizons</h3>
                                 <p className="text-[var(--charcoal-light)]">Expanded to a larger showroom in Kanchipuram, becoming a trusted name for wedding silks.</p>
                             </div>
-                            <div className="relative">
-                                <span className="absolute -left-[41px] lg:-left-[57px] top-2 w-4 h-4 rounded-full bg-[var(--gold)] border-4 border-[var(--greige)]" />
+                            <div data-milestone className="relative">
+                                <ButtaNode className="absolute -left-[43px] lg:-left-[59px] top-0 h-6 w-6" />
                                 <span className="text-sm font-bold text-[var(--gold-text)] block mb-2">Present Day</span>
                                 <h3 className="font-serif text-2xl text-[var(--charcoal)] mb-4">A Global Legacy</h3>
                                 <p className="text-[var(--charcoal-light)]">Serving customers worldwide through our online boutique while maintaining our roots in tradition.</p>
                             </div>
-                        </div>
+                        </LoomTimeline>
                         <blockquote className="font-serif text-3xl lg:text-4xl italic text-center text-[var(--navy)]">
                             True luxury lies in the perfection of craft.
                         </blockquote>

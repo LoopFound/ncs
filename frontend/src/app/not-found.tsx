@@ -1,12 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { motion } from "framer-motion";
+import LooseThread from "@/components/motion/LooseThread";
 import RelatedProducts from "@/components/shop/RelatedProducts";
 
 export default function NotFound() {
+  const [taut, setTaut] = useState(false);
   return (
-    <div className="min-h-screen flex items-center justify-center pt-header pb-20 px-6">
+    <div className="relative isolate min-h-screen flex items-center justify-center pt-header pb-20 px-6">
+      <LooseThread taut={taut} />
       <div className="max-w-2xl w-full text-center">
         {/* Decorative Badge */}
         <motion.div
@@ -49,6 +53,10 @@ export default function NotFound() {
         >
           <Link
             href="/"
+            onPointerEnter={() => setTaut(true)}
+            onPointerLeave={() => setTaut(false)}
+            onFocus={() => setTaut(true)}
+            onBlur={() => setTaut(false)}
             className="px-8 py-4 bg-[var(--navy)] text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[var(--gold)] hover:text-[var(--navy)] transition-all duration-300 shadow-lg shadow-blue-950/10"
           >
             Return to Homepage

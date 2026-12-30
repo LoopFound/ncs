@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 import SiteChrome from "@/components/SiteChrome";
+import LoomCurtain from "@/components/motion/LoomCurtain";
 import { CartProvider } from "@/context/CartContext";
 import { SessionProvider } from "@/context/SessionContext";
 import { SITE_URL } from "@/lib/site";
@@ -42,8 +43,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
+    // The curtain script sets data-loom before React hydrates.
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${cormorant.variable} ${inter.variable}`}>
       <body className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text-body)] antialiased">
+        <LoomCurtain />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

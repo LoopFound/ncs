@@ -1,6 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
+import KorvaiRails from "@/components/motion/KorvaiRails";
+import RevealGroup from "@/components/motion/Reveal";
+import TextileLayer from "@/components/motion/TextileLayer";
 
 const testimonials = [
     {
@@ -26,30 +29,11 @@ const testimonials = [
     },
 ];
 
-const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-        opacity: 1,
-        transition: {
-            staggerChildren: 0.2,
-        },
-    },
-};
-
-const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-        opacity: 1,
-        y: 0,
-        transition: {
-            duration: 0.6,
-        },
-    },
-};
-
 export default function TestimonialsSection() {
     return (
-        <section className="py-16 lg:py-28 textile-lotus motif-soft">
+        <section className="py-16 lg:py-28 textile-lotus textile-live" data-motion-section>
+            <TextileLayer variant="lotus" soft />
+            <KorvaiRails />
             <div className="container mx-auto px-6 lg:px-12">
                 {/* Section Header */}
                 <motion.div
@@ -69,17 +53,11 @@ export default function TestimonialsSection() {
                 </motion.div>
 
                 {/* Testimonials Grid */}
-                <motion.div
-                    variants={containerVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-100px" }}
-                    className="grid md:grid-cols-3 gap-8"
-                >
+                <RevealGroup y={30} duration={0.85} stagger={0.15} ease="power2.out" className="grid md:grid-cols-3 gap-8">
                     {testimonials.map((testimonial) => (
-                        <motion.div
+                        <div
                             key={testimonial.id}
-                            variants={itemVariants}
+                            data-reveal
                             className="bg-[var(--white)] p-8 relative rounded border border-[var(--border-warm)] shadow-sm hover:shadow-lg transition-shadow duration-300"
                         >
                             {/* Quote mark */}
@@ -92,6 +70,7 @@ export default function TestimonialsSection() {
                                 {[...Array(testimonial.rating)].map((_, i) => (
                                     <svg
                                         key={i}
+                                        data-star
                                         width="16"
                                         height="16"
                                         viewBox="0 0 24 24"
@@ -116,9 +95,9 @@ export default function TestimonialsSection() {
                                     {testimonial.location}
                                 </p>
                             </div>
-                        </motion.div>
+                        </div>
                     ))}
-                </motion.div>
+                </RevealGroup>
             </div>
         </section>
     );

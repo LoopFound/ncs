@@ -7,6 +7,8 @@ import { products } from "@/data/mock";
 import { useParams, notFound } from "next/navigation";
 import { useRef, useState } from "react";
 import { useCart } from "@/context/CartContext";
+import RevealGroup, { DrawnRule } from "@/components/motion/Reveal";
+import ProductViewer from "@/components/shop/ProductViewer";
 import RelatedProducts from "@/components/shop/RelatedProducts";
 
 export default function ProductDetailPage() {
@@ -48,21 +50,14 @@ export default function ProductDetailPage() {
                     {/* Image Gallery */}
                     <div className="space-y-6">
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
+                            initial={{ y: 20 }}
+                            animate={{ y: 0 }}
                             className="aspect-[3/4] bg-white relative overflow-hidden rounded shadow-sm"
                             onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
                             onTouchEnd={(e) => { const d = e.changedTouches[0].clientX - touchX.current; if (Math.abs(d) > 50) step(d < 0 ? 1 : -1); }}
                         >
                             {product.images[activeImage] ? (
-                                <Image
-                                    src={product.images[activeImage]}
-                                    alt={product.name}
-                                    fill
-                                    priority
-                                    sizes="(min-width: 1024px) 50vw, 100vw"
-                                    className="object-cover"
-                                />
+                                <ProductViewer key={activeImage} src={product.images[activeImage]} name={product.name} onZoom={() => zoomRef.current?.showModal()} />
                             ) : (
                                 <div className="absolute inset-0 flex items-center justify-center bg-[var(--greige)]">
                                     <span className="text-[var(--navy)]/30 text-xs tracking-widest uppercase italic">
@@ -70,7 +65,6 @@ export default function ProductDetailPage() {
                                     </span>
                                 </div>
                             )}
-                            <button type="button" onClick={() => zoomRef.current?.showModal()} aria-label="Zoom image" className="absolute inset-0 cursor-zoom-in" />
                         </motion.div>
                         <dialog ref={zoomRef} onClick={() => zoomRef.current?.close()} aria-label={`${product.name}, enlarged`} className="m-auto h-[92vh] w-[92vw] bg-black/90 p-0 backdrop:bg-black/80">
                             <div className="relative h-full w-full cursor-zoom-out">
@@ -122,17 +116,19 @@ export default function ProductDetailPage() {
                         <div className="space-y-8 mb-12">
                             <div>
                                 <h2 className="text-[10px] uppercase tracking-[0.2em] font-bold text-[var(--navy)] mb-4">The Craftsmanship</h2>
+                                <RevealGroup includeVisible y={8} stagger={0.08}>
                                 <dl className="border-t border-[var(--border-warm)]">
-                                    {product.details.map((detail) => {
+                                    {product.details.map((detail, row) => {
                                         const [label, ...value] = detail.split(": ");
                                         return (
-                                            <div key={detail} className="grid grid-cols-[8rem_1fr] gap-4 border-b border-[var(--border-warm)] py-3">
+                                            <div key={detail} data-reveal className="relative grid grid-cols-[8rem_1fr] gap-4 border-b border-[var(--border-warm)] py-3">
                                                 <dt className="text-xs uppercase tracking-widest text-[var(--gold-text)]">{label}</dt>
-                                                <dd className="text-[0.9375rem] text-[var(--text-body)]">{value.join(": ")}</dd>
+                                                <dd className="text-[0.9375rem] text-[var(--text-body)]">{value.join(": ")}<DrawnRule delay={row * 0.08} className="absolute inset-x-0 -bottom-px h-px origin-left bg-[#D4AF37]/60" /></dd>
                                             </div>
                                         );
                                     })}
                                 </dl>
+                                </RevealGroup>
                             </div>
                         </div>
 

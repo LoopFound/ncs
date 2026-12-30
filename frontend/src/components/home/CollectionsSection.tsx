@@ -3,6 +3,10 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import KorvaiRails from "@/components/motion/KorvaiRails";
+import RevealGroup from "@/components/motion/Reveal";
+import TextileLayer from "@/components/motion/TextileLayer";
+import TiltCard from "@/components/motion/TiltCard";
 
 const collections = [
     {
@@ -28,30 +32,11 @@ const collections = [
     },
 ];
 
-const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-        opacity: 1,
-        transition: {
-            staggerChildren: 0.2,
-        },
-    },
-};
-
-const itemVariants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: {
-        opacity: 1,
-        y: 0,
-        transition: {
-            duration: 0.8,
-        },
-    },
-};
-
 export default function CollectionsSection() {
     return (
-        <section className="py-16 lg:py-28 textile-temple motif-soft">
+        <section className="py-16 lg:py-28 textile-temple textile-live" data-motion-section>
+            <TextileLayer variant="temple" soft />
+            <KorvaiRails />
             <div className="container mx-auto px-6 lg:px-12">
                 {/* Section Header */}
                 <motion.div
@@ -71,18 +56,14 @@ export default function CollectionsSection() {
                 </motion.div>
 
                 {/* Collections Grid */}
-                <motion.div
-                    variants={containerVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-100px" }}
-                    className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
-                >
+                <RevealGroup y={40} duration={0.85} stagger={0.14} className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                     {collections.map((collection) => (
-                        <motion.div key={collection.id} variants={itemVariants}>
-                            <Link href={collection.href} className="group block transition-transform duration-500 hover:-translate-y-1 motion-reduce:transform-none">
+                        <div key={collection.id} data-reveal>
+                            <TiltCard>
+                            <Link href={collection.href} className="group block">
                                 <div className="relative aspect-[3/4] overflow-hidden bg-[var(--white)] border border-[var(--grey-light)]">
                                     {/* Collection Image */}
+                                    <div data-tilt-image className="absolute -inset-1.5">
                                     <Image
                                         src={collection.image}
                                         alt={collection.title}
@@ -90,6 +71,8 @@ export default function CollectionsSection() {
                                         sizes="(min-width: 768px) 33vw, 100vw"
                                         className="object-cover group-hover:scale-[1.04] transition-transform duration-[480ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                                     />
+                                    </div>
+                                    <span aria-hidden="true" className="zari-rim" />
 
                                     {/* Texture Overlay (Reveal on Hover) */}
                                     <div
@@ -132,9 +115,10 @@ export default function CollectionsSection() {
                                     </div>
                                 </div>
                             </Link>
-                        </motion.div>
+                            </TiltCard>
+                        </div>
                     ))}
-                </motion.div>
+                </RevealGroup>
 
                 {/* View All Link */}
                 <motion.div

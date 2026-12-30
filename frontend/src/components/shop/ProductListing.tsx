@@ -1,11 +1,14 @@
 "use client";
 
 import { Suspense, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { products } from "@/data/mock";
 import { useSearchParams } from "next/navigation";
 import { useCart } from "@/context/CartContext";
+import RevealGroup from "@/components/motion/Reveal";
+import TiltCard from "@/components/motion/TiltCard";
 import RelatedProducts from "@/components/shop/RelatedProducts";
 import QuickViewDialog from "@/components/shop/QuickViewDialog";
 import { applyFilters, fabricOf, matchesCategory, NO_FILTERS, PRICE_RANGES } from "@/lib/product-search";
@@ -133,7 +136,7 @@ function ListingView({ initialCategory, categoryParam, queryParam }: ProductList
                 </div>
 
                 {/* Mobile category chips */}
-                <nav aria-label="Categories" className="-mx-6 mb-4 flex gap-2 overflow-x-auto px-6 pb-2 lg:hidden">
+                <nav aria-label="Categories" className="-mx-5 mb-4 flex gap-2 overflow-x-auto px-5 pb-2 sm:-mx-6 sm:px-6 lg:hidden">
                     {CHIPS.map(([label, href]) => (
                         <Link key={href} href={href} className="flex min-h-11 shrink-0 items-center rounded-full border border-[var(--border-warm)] bg-white px-4 text-xs text-[var(--navy)]">{label}</Link>
                     ))}
@@ -230,9 +233,20 @@ function ListingView({ initialCategory, categoryParam, queryParam }: ProductList
                     {/* Product Grid */}
                     <div className="lg:col-span-3">
                         {filteredProducts.length > 0 ? (
-                            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
+                            <RevealGroup y={24} duration={0.65} stagger={0.08} ease="power2.out" resetKey={filteredProducts.map((p) => p.id).join()} className="relative grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
+                                <AnimatePresence mode="popLayout" initial={false}>
                                 {filteredProducts.map((product, index) => (
-                                    <div key={product.id} className="group flex flex-col h-full relative bg-white p-2 sm:p-4 border border-[var(--border-warm)] rounded hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+                                    <motion.div
+                                        key={product.id}
+                                        layout="position"
+                                        initial={{ opacity: 0 }}
+                                        animate={{ opacity: 1 }}
+                                        exit={{ opacity: 0 }}
+                                        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                                    >
+                                    <div data-reveal className="h-full">
+                                    <TiltCard max={4.5} lift={4} className="group flex flex-col h-full relative bg-white p-2 sm:p-4 border border-[var(--border-warm)] rounded hover:shadow-lg transition-shadow duration-300">
+                                        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-[#A67C1A] via-[#D4AF37] to-[#FFF0B8] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
                                         <Link href={`/shop/product/${product.id}`} className="block relative aspect-[3/4] bg-[var(--greige)] overflow-hidden mb-4">
                                             <div className="absolute inset-0 bg-gray-100">
                                                 {product.images[0] && (
@@ -279,9 +293,12 @@ function ListingView({ initialCategory, categoryParam, queryParam }: ProductList
                                                 {addedId === product.id ? "Added ✓" : "Add to Bag"}
                                             </button>
                                         </div>
+                                    </TiltCard>
                                     </div>
+                                    </motion.div>
                                 ))}
-                            </div>
+                                </AnimatePresence>
+                            </RevealGroup>
                         ) : (
                             <div className="text-center py-20 bg-[var(--cream)]/60 rounded-xl border border-[var(--border)] p-8">
                                 <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center mx-auto mb-4 text-[var(--gold)] shadow-xs">

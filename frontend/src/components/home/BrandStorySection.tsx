@@ -3,22 +3,34 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { useRef } from "react";
+import CountUp from "@/components/motion/CountUp";
+import KorvaiRails from "@/components/motion/KorvaiRails";
+import { gsap, MOTION_OK, useGSAP } from "@/components/motion/motion";
+import { ClothUnroll } from "@/components/motion/Reveal";
+import TextileLayer from "@/components/motion/TextileLayer";
 import { brandStats } from "@/data/brandStats";
 
 export default function BrandStorySection() {
+    const badge = useRef<HTMLDivElement>(null);
+
+    useGSAP(() => {
+        const mm = gsap.matchMedia();
+        mm.add(MOTION_OK, () => {
+            gsap.fromTo(badge.current, { y: 16 }, { y: -16, ease: "none", scrollTrigger: { trigger: badge.current!.parentElement, start: "top bottom", end: "bottom top", scrub: 1.2 } });
+        });
+        return () => mm.revert();
+    });
+
     return (
-        <section className="py-16 lg:py-28 textile-paisley motif-soft overflow-x-clip">
+        <section className="py-16 lg:py-28 textile-paisley textile-live overflow-x-clip" data-motion-section>
+            <TextileLayer variant="paisley" soft />
+            <KorvaiRails />
             <div className="container mx-auto px-6 lg:px-12">
                 <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
                     {/* Image */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -40 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, margin: "-100px" }}
-                        transition={{ duration: 0.8 }}
-                        className="relative"
-                    >
-                        <div className="aspect-[4/5] bg-[var(--white)] relative overflow-hidden border border-[var(--grey-light)]">
+                    <div className="relative">
+                        <ClothUnroll className="aspect-[4/5] bg-[var(--white)] relative overflow-hidden border border-[var(--grey-light)]">
                             {/* Heritage Image. Repeats the Kanchipuram Classics card: swap in a
                                 separate loom or zari photo once the business supplies one. */}
                             <Image
@@ -28,24 +40,26 @@ export default function BrandStorySection() {
                                 sizes="(min-width: 1024px) 50vw, 100vw"
                                 className="object-cover"
                             />
-                        </div>
+                        </ClothUnroll>
 
                         {/* Decorative frame */}
                         <div className="absolute -top-4 -right-4 lg:-top-6 lg:-right-6 w-full h-full border border-[var(--gold)]/30 pointer-events-none" />
 
                         {/* Year badge */}
+                        <div ref={badge} className="absolute -bottom-6 -left-6 lg:-bottom-8 lg:-left-8">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.8 }}
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6, delay: 0.4 }}
-                            className="absolute -bottom-6 -left-6 lg:-bottom-8 lg:-left-8 w-28 h-28 lg:w-36 lg:h-36 bg-[var(--navy)] flex flex-col items-center justify-center shadow-xl"
+                            className="relative w-28 h-28 lg:w-36 lg:h-36 bg-[var(--navy)] flex flex-col items-center justify-center shadow-xl"
                         >
                             <span aria-hidden="true" className="absolute inset-2 border border-[var(--gold)]/70" />
                             <span className="text-[#D4AF37] text-xs tracking-[0.2em] uppercase mb-1">Since</span>
                             <span className="font-serif text-3xl lg:text-4xl text-white">1975</span>
                         </motion.div>
-                    </motion.div>
+                        </div>
+                    </div>
 
                     {/* Content */}
                     <motion.div
@@ -87,15 +101,15 @@ export default function BrandStorySection() {
                         {/* Stats */}
                         <div className="grid grid-cols-3 gap-3 sm:gap-6 mb-10 py-8 border-t border-b border-[var(--border)]">
                             <div className="text-center">
-                                <span className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[var(--navy)] block mb-1">{brandStats.yearsWeaving}</span>
+                                <span className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[var(--navy)] block mb-1"><CountUp value={brandStats.yearsWeaving} duration={1.2} /></span>
                                 <span className="text-xs tracking-wider uppercase text-[var(--text-muted)]">Years</span>
                             </div>
                             <div className="text-center">
-                                <span className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[var(--navy)] block mb-1">{brandStats.artisans}</span>
+                                <span className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[var(--navy)] block mb-1"><CountUp value={brandStats.artisans} duration={1.2} delay={0.15} /></span>
                                 <span className="text-xs tracking-wider uppercase text-[var(--text-muted)]">Artisans</span>
                             </div>
                             <div className="text-center">
-                                <span className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[var(--navy)] block mb-1">{brandStats.sareesWoven}</span>
+                                <span className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[var(--navy)] block mb-1"><CountUp value={brandStats.sareesWoven} duration={1.2} delay={0.3} /></span>
                                 <span className="text-xs tracking-wider uppercase text-[var(--text-muted)]">Sarees</span>
                             </div>
                         </div>

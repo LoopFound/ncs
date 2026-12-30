@@ -72,25 +72,25 @@ export default function ContactForm() {
             <div className="grid md:grid-cols-2 gap-6">
                 <div>
                     <label htmlFor="name" className={labelClass}>Name</label>
-                    <input type="text" id="name" name="name" required minLength={CONTACT_LIMITS.name[0]} maxLength={CONTACT_LIMITS.name[1]} autoComplete="name" value={name} onChange={(e) => { setName(e.target.value); clearError("name"); }} aria-invalid={errors.name ? true : undefined} aria-describedby={describedBy("name")} className={fieldClass} />
+                    <span className="zari-field"><input type="text" id="name" name="name" required minLength={CONTACT_LIMITS.name[0]} maxLength={CONTACT_LIMITS.name[1]} autoComplete="name" value={name} onChange={(e) => { setName(e.target.value); clearError("name"); }} aria-invalid={errors.name ? true : undefined} aria-describedby={describedBy("name")} className={fieldClass} /></span>
                     {errors.name && <p id="contact-name-error" className={errorTextClass}>{errors.name}</p>}
                 </div>
                 <div>
                     <label htmlFor="email" className={labelClass}>Email</label>
-                    <input type="email" id="email" name="email" required maxLength={254} autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); clearError("email"); }} aria-invalid={errors.email ? true : undefined} aria-describedby={describedBy("email")} className={fieldClass} />
+                    <span className="zari-field"><input type="email" id="email" name="email" required maxLength={254} autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); clearError("email"); }} aria-invalid={errors.email ? true : undefined} aria-describedby={describedBy("email")} className={fieldClass} /></span>
                     {errors.email && <p id="contact-email-error" className={errorTextClass}>{errors.email}</p>}
                 </div>
             </div>
 
             <div>
                 <label htmlFor="subject" className={labelClass}>Subject</label>
-                <input type="text" id="subject" name="subject" required minLength={CONTACT_LIMITS.subject[0]} maxLength={CONTACT_LIMITS.subject[1]} value={subject} onChange={(e) => { setSubject(e.target.value); clearError("subject"); }} aria-invalid={errors.subject ? true : undefined} aria-describedby={describedBy("subject")} className={fieldClass} />
+                <span className="zari-field"><input type="text" id="subject" name="subject" required minLength={CONTACT_LIMITS.subject[0]} maxLength={CONTACT_LIMITS.subject[1]} value={subject} onChange={(e) => { setSubject(e.target.value); clearError("subject"); }} aria-invalid={errors.subject ? true : undefined} aria-describedby={describedBy("subject")} className={fieldClass} /></span>
                 {errors.subject && <p id="contact-subject-error" className={errorTextClass}>{errors.subject}</p>}
             </div>
 
             <div>
                 <label htmlFor="message" className={labelClass}>Message</label>
-                <textarea id="message" name="message" rows={6} required minLength={CONTACT_LIMITS.message[0]} maxLength={CONTACT_LIMITS.message[1]} value={message} onChange={(e) => { setMessage(e.target.value); clearError("message"); }} aria-invalid={errors.message ? true : undefined} aria-describedby={describedBy("message")} className={`${fieldClass} resize-none`}></textarea>
+                <span className="zari-field"><textarea id="message" name="message" rows={6} required minLength={CONTACT_LIMITS.message[0]} maxLength={CONTACT_LIMITS.message[1]} value={message} onChange={(e) => { setMessage(e.target.value); clearError("message"); }} aria-invalid={errors.message ? true : undefined} aria-describedby={describedBy("message")} className={`${fieldClass} resize-none`}></textarea></span>
                 {errors.message && <p id="contact-message-error" className={errorTextClass}>{errors.message}</p>}
             </div>
 
@@ -100,7 +100,7 @@ export default function ContactForm() {
                 <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
             </div>
 
-            <button type="submit" disabled={isSending} className="w-full bg-[var(--charcoal)] text-white py-4 text-sm tracking-[0.15em] uppercase hover:bg-black transition-colors disabled:cursor-wait disabled:opacity-70">
+            <button type="submit" disabled={isSending} className="zari-sheen w-full bg-[var(--charcoal)] text-white py-4 text-sm tracking-[0.15em] uppercase hover:bg-black transition-colors disabled:cursor-wait disabled:opacity-70">
                 {isSending ? "Sending..." : "Send Message"}
             </button>
 

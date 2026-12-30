@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { collections, products } from "@/data/mock";
+import TiltCard from "@/components/motion/TiltCard";
 import { matchesCategory } from "@/lib/product-search";
 
 export default function CollectionsPage() {
@@ -39,11 +40,13 @@ export default function CollectionsPage() {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: index * 0.1 }}
                         >
-                            <Link href={`/shop?category=${collection.slug}`} className="group block transition-transform duration-500 hover:-translate-y-1">
+                            <Link href={`/shop?category=${collection.slug}`} className="group block">
+                                <TiltCard max={4.5}>
                                 <div className="relative aspect-[4/3] overflow-hidden mb-6 bg-[var(--greige)]">
                                     {/* Overlay */}
                                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500 z-10" />
 
+                                    <div data-tilt-image className="absolute -inset-1.5">
                                     <Image
                                         src={collection.image}
                                         alt={collection.title}
@@ -51,6 +54,8 @@ export default function CollectionsPage() {
                                         sizes="(min-width: 768px) 50vw, 100vw"
                                         className="object-cover group-hover:scale-[1.04] transition-transform duration-700 ease-out"
                                     />
+                                    </div>
+                                    <span aria-hidden="true" className="zari-rim" />
                                 </div>
 
                                 <h2 className="font-serif text-3xl text-[var(--charcoal)] mb-3 group-hover:text-[var(--gold)] transition-colors">
@@ -66,6 +71,7 @@ export default function CollectionsPage() {
                                 <span className="inline-block text-xs uppercase tracking-[0.2em] text-[var(--charcoal)] border-b border-[var(--charcoal)] pb-1 group-hover:text-[var(--gold)] group-hover:border-[var(--gold)] transition-all">
                                     View Collection
                                 </span>
+                                </TiltCard>
                             </Link>
                         </motion.div>
                     ))}

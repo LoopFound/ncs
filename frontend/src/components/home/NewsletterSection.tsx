@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
+import TempleLamp from "@/components/motion/TempleLamp";
+import TextileLayer from "@/components/motion/TextileLayer";
 import { subscribeNewsletter } from "@/lib/api";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "failed"; error: string };
@@ -31,7 +33,9 @@ export default function NewsletterSection() {
     };
 
     return (
-        <section className="py-16 lg:py-28 bg-[#09173E] textile-night motif-soft text-white relative overflow-hidden border-t border-[var(--gold)]/10">
+        <section className="py-16 lg:py-28 bg-[#09173E] textile-night textile-live text-white overflow-hidden border-t border-[var(--gold)]/10" data-motion-section>
+            <TextileLayer variant="night" soft />
+            <TempleLamp />
             <div className="container mx-auto px-6 lg:px-12 relative z-10">
                 <motion.div
                     initial={{ opacity: 0, y: 25 }}

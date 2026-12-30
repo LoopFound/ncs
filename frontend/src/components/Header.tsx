@@ -64,11 +64,11 @@ export default function Header() {
         <>
             <header
                 className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 ${isScrolled || pathname !== "/"
-                    ? "bg-[var(--navy)]/95 backdrop-blur-sm"
+                    ? "bg-[var(--navy)]/95"
                     : "bg-transparent"
                     } ${isScrolled ? "shadow-[0_6px_24px_rgba(7,19,51,0.25)]" : ""}`}
             >
-                <div className="container mx-auto px-6 lg:px-8 2xl:px-12 flex items-center justify-between h-20 lg:h-24 gap-1 sm:gap-4">
+                <div className="container !max-w-[1760px] flex items-center justify-between h-20 lg:h-24 gap-1 sm:gap-4 xl:gap-8">
 
                     {/* 1. Logo (Left) */}
                     <Link href="/" className="relative z-50 shrink-0">
@@ -95,7 +95,7 @@ export default function Header() {
                             initial={{ opacity: 0, y: -10 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.4, delay: 0.2 }}
-                            className="relative z-10 flex items-center gap-2 rounded-full bg-[#F5F1E8] px-4 py-3 shadow-lg 2xl:gap-5 2xl:px-5"
+                            className="relative z-10 flex items-center gap-3 rounded-full bg-[#F5F1E8] px-6 py-3 shadow-lg min-[1700px]:gap-5 min-[1700px]:px-7"
                         >
                             {navItems.map((item, index) => (
                                 <div
@@ -112,7 +112,7 @@ export default function Header() {
 
                                     {/* Separator (except for last item) */}
                                     {index < navItems.length - 1 && (
-                                        <span aria-hidden="true" className="ml-2 text-[var(--navy)]/20 2xl:ml-5">|</span>
+                                        <span aria-hidden="true" className="ml-3 text-[var(--navy)]/20 min-[1700px]:ml-5">|</span>
                                     )}
                                 </div>
                             ))}
@@ -125,7 +125,7 @@ export default function Header() {
                             initial={{ opacity: 0, x: 20 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.4, delay: 0.3 }}
-                            className="flex items-center gap-3 rounded-full bg-[#F5F1E8] px-4 py-3 shadow-lg 2xl:gap-6 2xl:px-6"
+                            className="flex items-center gap-4 rounded-full bg-[#F5F1E8] px-5 py-3 shadow-lg 2xl:gap-5 2xl:px-6"
                         >
                             <button
                                 onClick={() => setIsSearchOpen(!isSearchOpen)}
@@ -174,7 +174,7 @@ export default function Header() {
                                     <path d="M16 10a4 4 0 0 1-8 0" />
                                 </svg>
                                 <span className="hidden 2xl:inline">Cart</span>
-                                <span className="absolute -top-1.5 -right-2 w-4 h-4 bg-[var(--gold)] text-[var(--navy)] text-[9px] font-bold flex items-center justify-center rounded-full">{cartCount}</span>
+                                <span className="absolute -top-1.5 -right-2 2xl:static w-4 h-4 bg-[var(--gold)] text-[var(--navy)] text-[9px] font-bold flex items-center justify-center rounded-full">{cartCount}</span>
                             </Link>
                         </motion.div>
                     </div>
@@ -207,7 +207,7 @@ export default function Header() {
                         )}
                     </Link>
                     <button
-                        className="relative z-50 min-h-11 min-w-11 p-3 xl:hidden"
+                        className="relative z-50 -mr-2.5 min-h-11 min-w-11 p-3 xl:hidden"
                         onClick={() => { setIsSearchOpen(false); setIsMobileMenuOpen(!isMobileMenuOpen); }}
                         aria-label="Toggle menu"
                         aria-expanded={isMobileMenuOpen}

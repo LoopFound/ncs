@@ -1,16 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { DrawnRule } from "@/components/motion/Reveal";
+import { scrollToTop } from "@/components/motion/SmoothScrollProvider";
+import TempleLamp from "@/components/motion/TempleLamp";
+import TextileLayer from "@/components/motion/TextileLayer";
 
 export default function Footer() {
-    const scrollToTop = () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
     return (
-        <footer className="bg-[#071333] textile-night text-[#FAF7F0] border-t border-[#D4AF37]/40 mt-auto relative z-20">
+        <footer className="bg-[#071333] textile-night textile-live text-[#FAF7F0] border-t border-[#D4AF37]/40 mt-auto z-20">
+            <TextileLayer variant="night" />
+            <TempleLamp />
             {/* Top gold hairline accent */}
-            <div className="w-full h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-90" />
+            <DrawnRule className="w-full h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-90" />
 
             <div className="container mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-12 py-16 lg:py-20">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] gap-x-10 gap-y-14 lg:gap-x-20 lg:gap-y-16 items-start">
